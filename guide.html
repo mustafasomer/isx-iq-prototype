@@ -336,7 +336,7 @@ html[dir="ltr"] .head-actions .pdf-link bdi {border-right:0;border-left:1px soli
   <nav class="hero-links" aria-label="أقسام دليل بوابة المستثمر" data-en-label="Business Brief sections">
     <a href="#diagram"><span data-en="Flow diagram">الرسم التوضيحي</span><span class="jump-arrow" aria-hidden="true"></span></a>
     <a href="#routes"><span data-en="Registration routes">مسارا التسجيل</span><span class="jump-arrow" aria-hidden="true"></span></a>
-    <a href="#broker-integration"><span data-en="Broker integration">ربط شركات الوساطة</span><span class="jump-arrow" aria-hidden="true"></span></a>
+    <a href="#broker-integration"><bdi lang="en" dir="ltr">Broker Gateway</bdi><span class="jump-arrow" aria-hidden="true"></span></a>
     <a href="#services"><span data-en="Portal services">خدمات البوابة</span><span class="jump-arrow" aria-hidden="true"></span></a>
   </nav>
 </section>
@@ -377,7 +377,7 @@ html[dir="ltr"] .head-actions .pdf-link bdi {border-right:0;border-left:1px soli
             <div><h4 data-en="Broker in SuperQi">وسيط داخل سوبر كي</h4>
             <p data-en="Rabih and other brokerage apps integrated the same way accept the application automatically.">يُقبل الطلب تلقائياً في رابح وفي تطبيقات الوساطة المربوطة بالطريقة نفسها.</p></div>
             <div><h4 data-en="Broker outside SuperQi">وسيط خارج سوبر كي</h4>
-            <p data-en="The broker reviews the application in its own system or in the broker dashboard. If approved, it goes to the depository.">يراجع الوسيط الطلب في نظامه أو في لوحة الوسيط قبل إرسال الطلب المقبول إلى مركز الإيداع.</p></div>
+            <p data-en="The broker reviews the application in its own system or in the Broker Gateway dashboard. If approved, it goes to the depository.">يراجع الوسيط الطلب في نظامه أو في لوحة Broker Gateway قبل إرسال الطلب المقبول إلى مركز الإيداع.</p></div>
           </div>
         </article>
       </div>
@@ -437,7 +437,7 @@ html[dir="ltr"] .head-actions .pdf-link bdi {border-right:0;border-left:1px soli
       <article>
         <h3 data-en="If the investor chooses a broker outside SuperQi">إذا اختار وسيطاً خارج سوبر كي</h3>
         <ul class="branch-steps">
-          <li data-en="The broker reviews the investor’s KYC details and records its decision in its own connected system or in the broker dashboard. Approved applications go to the depository.">يراجع الوسيط بيانات التحقق من الهوية ويسجّل قراره في نظامه المرتبط أو في لوحة الوسيط. وتُرسل الطلبات المقبولة إلى مركز الإيداع.</li>
+          <li data-en="The broker reviews the investor’s KYC details and records its decision in its own connected system or in the Broker Gateway dashboard. Approved applications go to the depository.">يراجع الوسيط بيانات التحقق من الهوية ويسجّل قراره في نظامه المرتبط أو في لوحة Broker Gateway. وتُرسل الطلبات المقبولة إلى مركز الإيداع.</li>
           <li data-en="The depository issues the registration number (REG) and the trading number. The investor can then use the broker’s app, if available.">يصدر مركز الإيداع رقم التسجيل (REG) ورقم التداول. ويستطيع المستثمر بعدها استخدام تطبيق شركة الوساطة إذا كان متاحاً.</li>
         </ul>
       </article>
@@ -446,14 +446,14 @@ html[dir="ltr"] .head-actions .pdf-link bdi {border-right:0;border-left:1px soli
 </section>
 <section id="broker-integration" tabindex="-1" aria-labelledby="broker-integration-title">
   <header class="section-title">
-    <h2 id="broker-integration-title" data-en="How brokers connect to the Investor Portal">كيف ترتبط شركات الوساطة ببوابة المستثمر؟</h2>
-    <p data-en="In the proposal, where a broker operates and whether it has its own system determine how it receives an application, who approves it and where the investor’s numbers appear.">في المقترح، تعتمد طريقة استلام طلب المستثمر والموافقة عليه وعرض رقمي التسجيل والتداول على وجود تطبيق للوسيط داخل سوبر كي أو نظام خاص به خارجه.</p>
+    <h2 id="broker-integration-title"><bdi lang="en" dir="ltr">Broker Gateway</bdi></h2>
+    <p data-en="Broker Gateway is the proposed product for connecting brokerage firms to the Investor Portal. The connection method determines how each firm receives applications, handles approvals and displays registration and trading numbers.">يربط منتج Broker Gateway المقترح شركات الوساطة ببوابة المستثمر. وتحدّد طريقة الربط كيف تستلم الشركة الطلبات، وكيف تراجعها وتوافق عليها، وأين يظهر رقما التسجيل والتداول.</p>
   </header>
   <div class="broker-models">
     <table role="table" aria-labelledby="broker-integration-title">
       <thead role="rowgroup"><tr role="row">
         <th role="columnheader" scope="col" data-en="Broker">شركة الوساطة</th>
-        <th role="columnheader" scope="col" data-en="Connection method">طريقة الربط</th>
+        <th role="columnheader" scope="col" data-en="Connection via Broker Gateway">الربط عبر Broker Gateway</th>
         <th role="columnheader" scope="col" data-en="What happens to the application?">ماذا يحدث للطلب؟</th>
       </tr></thead>
       <tbody role="rowgroup">
@@ -474,14 +474,14 @@ html[dir="ltr"] .head-actions .pdf-link bdi {border-right:0;border-left:1px soli
         </tr>
         <tr role="row">
           <th role="rowheader" scope="row" data-en="Broker outside SuperQi without its own system">وسيط خارج سوبر كي ليس لديه نظام خاص</th>
-          <td role="cell"><span class="method" data-en="Broker dashboard">لوحة الوسيط</span></td>
-          <td role="cell" data-en="Staff open the application in the dashboard, review the investor’s details and record their decision manually.">يفتح فريق الشركة الطلب في لوحة الوسيط، ويراجع بيانات المستثمر ويسجّل قراره يدوياً.</td>
+          <td role="cell"><span class="method" data-en="Broker Gateway dashboard">لوحة Broker Gateway</span></td>
+          <td role="cell" data-en="Staff open the application in the dashboard, review the investor’s details and record their decision manually.">يفتح فريق الشركة الطلب في اللوحة، ويراجع بيانات المستثمر ويسجّل قراره يدوياً.</td>
         </tr>
       </tbody>
     </table>
   </div>
   <article class="broker-dashboard svc-phase svc-phase-core" aria-labelledby="broker-dashboard-title">
-    <header class="svc-phase-head"><h3 id="broker-dashboard-title" data-en="What can the brokerage team do in the dashboard?">ماذا يستطيع فريق شركة الوساطة أن يفعل من اللوحة؟</h3></header>
+    <header class="svc-phase-head"><h3 id="broker-dashboard-title" data-en="Broker Gateway dashboard">لوحة Broker Gateway</h3></header>
     <ul class="svc-list">
       <li><strong data-en="View new applications">استلام الطلبات الجديدة</strong><span data-en="See which investors chose the firm and the identity verification (KYC) details shared by SuperQi.">يعرض المستثمرين الذين اختاروا الشركة وبيانات التحقق من الهوية (KYC) الواردة من سوبر كي.</span></li>
       <li><strong data-en="Review an application">مراجعة الطلب</strong><span data-en="Approve it, decline it with a reason, or ask the investor for more information.">يوافق على الطلب، أو يرفضه مع ذكر السبب، أو يطلب معلومات إضافية من المستثمر.</span></li>
