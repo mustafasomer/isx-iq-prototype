@@ -37,8 +37,6 @@ section[id]{scroll-margin-top:16px}.section-title{margin:0 0 17px}.section-title
 .steps>li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:14px;top:32px;bottom:2px;border-inline-start:1px solid #dce6f2}
 .steps h3,.steps h4,.branches h3,.branches h4{font-size:16px;line-height:1.75;color:#153756;margin:0}.steps p,.branches p,.branch-steps li{font-size:15px;line-height:1.85;color:var(--sub)}
 .branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 0}.branches article{padding:15px 17px;background:#f4f7fc;border:1px solid #d9e4f1;border-radius:12px}.branches article h3,.branches article h4{margin:0 0 8px}.branch-steps{padding-inline-start:19px}
-.service-group{margin-bottom:9px;border:1px solid var(--line);border-radius:14px;background:white;overflow:hidden}.service-group summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:11px 18px;cursor:pointer;list-style:none;font-size:16px;font-weight:610}.service-group summary::-webkit-details-marker{display:none}.service-group summary h3{font-size:16px}.service-group summary::after{content:"";height:8px;width:8px;border-inline-end:2px solid #57708e;border-block-end:2px solid #57708e;transform:rotate(-45deg);margin-inline-end:2px;flex:none}.service-group[open] summary::after{transform:rotate(135deg)}
-.service-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;list-style:none;padding:0 18px 9px}.service-list li{display:grid;align-content:start;gap:3px;border-top:1px solid #e1e9f3;padding:12px 0}.service-list strong{font-size:15px;line-height:1.7}.service-list span{font-size:14px;color:var(--sub);line-height:1.85}
 @media(max-width:740px){.shell{padding-inline:18px}.hero{padding:23px;gap:18px;grid-template-columns:minmax(0,1.25fr) minmax(195px,.8fr)}.hero-copy p{font-size:15px}}
 @media(max-width:580px){.shell{padding-inline:14px}.top-inner{flex-wrap:wrap;min-height:58px;gap:2px 10px;padding-block:6px}.site-id{font-size:16px;gap:6px}.site-id img{width:25px;height:25px}.head-actions{gap:9px}.head-actions a{font-size:12px}.head-actions svg{width:15px;height:15px}main{padding-block:15px 32px}.hero{grid-template-columns:1fr;gap:17px;padding:20px;border-radius:16px}.hero h1{font-size:28px}.account-sample{padding:12px 14px}.outcomes{margin-top:8px;padding-top:8px;gap:3px 12px}.menu{gap:15px}.menu a{font-size:13px;min-height:46px}.section-title{margin-bottom:12px}.route-tabs{gap:6px}.route-tabs button{padding:9px 10px}.route-tabs button strong{font-size:14px}.route-tabs button small{font-size:12px}.route-panel{padding:16px 13px}.steps>li{padding-inline-start:36px}.branches,.service-list{grid-template-columns:1fr}.service-group summary{padding-inline:13px}.service-list{padding-inline:13px}}
 @media(max-width:365px){.head-actions{gap:7px}.head-actions a{font-size:11px}.head-actions svg{display:none}.hero{padding:16px}.menu{gap:11px}}
@@ -46,105 +44,77 @@ section[id]{scroll-margin-top:16px}.section-title{margin:0 0 17px}.section-title
 .menu a[aria-current="location"] {box-shadow:inset 0 -2px currentColor}
 #diagram {padding-top:30px}
 .journey-map {
-  --wire:#7793ac; --gutter:20px; --branch:22px; --join:20px;
-  margin:0; padding:22px clamp(12px,2.5vw,28px);
-  background:#f0f5fa; border:1px solid #d7e2ec; border-radius:18px;
+  --lane-columns:minmax(0, .9fr) minmax(0, 1.14fr);
+  --board-columns:minmax(0, 2.15fr) minmax(175px, .67fr);
+  --gap:24px;--merge:36px;--row-gap:18px;--wire:#8da5ba;
+  isolation:isolate;margin:0;padding:clamp(15px,2.5vw,26px);border-radius:20px;
+  border:1px solid #ceddea;background:#f2f6fa;
 }
-.map-start, .map-end {position:relative;width:fit-content;max-width:100%;margin-inline:auto}
-.map-start {
-  padding:8px 18px;border-radius:24px;background:#193c60;color:#fff;
-  text-align:center;font-size:15px;font-weight:600;line-height:1.65;
-}
-.map-start::after, .map-end::before {
-  content:"";position:absolute;left:50%;width:1px;height:14px;background:var(--wire)
-}
-.map-start::after {top:100%}
-.map-end::before {bottom:100%}
-.map-picker {display:none}
-.map-lanes {
-  position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:var(--gutter);margin-block:13px;
-}
-.map-lanes::before, .map-lanes::after {
-  content:"";position:absolute;inset-inline:calc(25% - var(--gutter) / 4);
-  height:1px;background:var(--wire)
-}
-.map-lanes::before {top:0}
-.map-lanes::after {bottom:0}
-.map-lane {
-  display:flex;flex-direction:column;min-width:0;position:relative;
-  padding-block:19px var(--join);
-}
-.map-lane::before, .map-lane::after {
-  content:"";position:absolute;left:50%;width:1px;background:var(--wire);
-}
-.map-lane::before {top:0;height:19px}
-.map-lane::after {bottom:0;height:var(--join)}
+.flow-key,.flow-board {display:grid;grid-template-columns:var(--board-columns);gap:var(--merge)}
+.flow-key>div,.flow-lane {display:grid;grid-template-columns:var(--lane-columns);gap:var(--gap)}
+.flow-key {padding:0 0 12px;border-bottom:1px solid #d5e1ec;margin:0 0 16px;color:#435b72;font-size:13px;font-weight:600}
+.flow-rows {display:grid;gap:var(--row-gap)}
+.flow-lane {min-width:0;position:relative}
+.map-channel,.flow-review,.flow-result {position:relative;min-width:0;border-radius:13px}
 .map-channel {
-  position:relative;display:flex;align-items:center;gap:10px;padding:12px 14px;
-  border:1px solid var(--accent);background:#fff;border-radius:12px;
+  padding:14px;background:var(--brand-soft);border:1px solid var(--brand-edge);
+  border-inline-start:3px solid var(--brand-line);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
 }
-.map-channel::before, .map-end::after {
-  content:"";position:absolute;width:6px;height:6px;border:solid var(--wire);
-  border-width:0 1.5px 1.5px 0;transform:translateX(-50%) rotate(45deg);left:50%;top:-9px;
+.map-channel h3,.flow-review h4,.flow-result h3 {margin:0;line-height:1.4}
+.map-channel h3 {font-size:17px;color:var(--accent);margin-block:8px 5px}
+.map-channel p,.flow-review p,.flow-result p {font-size:14px;line-height:1.6}
+.map-channel p,.flow-review p {color:#40566c}
+.brand-pair {display:inline-flex;position:relative;flex:none;isolation:isolate;vertical-align:middle}
+.qi-mark {
+  position:absolute;inset-inline-end:-4px;bottom:-2px;display:block;border-radius:50%;
+  width:17px;height:17px;padding:2px;object-fit:contain;background:#fff;box-shadow:0 0 0 1px #dce3ec;
 }
-.journey-map svg {display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
-.map-channel h3,.map-end h3 {font-size:17px;line-height:1.65;color:var(--accent)}
-.map-channel p,.map-action p,.map-end p {font-size:14px;line-height:1.8;color:#435a71}
-.map-decisions {position:relative;display:grid;flex:1;padding-top:var(--branch)}
-.map-decisions::before {content:"";position:absolute;width:1px;left:50%;top:0;height:var(--branch);background:var(--wire)}
-.map-action {
-  position:relative;background:#fff;border:1px solid #cad7e3;border-radius:9px;
-  padding:11px 14px;align-content:center;
+.flow-review {display:flex;flex-direction:column;justify-content:center;padding:15px;background:#fff;border:1px solid #d0dce7}
+.flow-review h4 {font-size:15px;color:var(--accent);margin-bottom:4px}
+.flow-options>div+div {border-top:1px solid #dfe7ef;margin-top:9px;padding-top:9px}
+.flow-review::before,.flow-result::before {
+  content:"";position:absolute;inset-inline-end:100%;top:50%;height:1px;width:var(--gap);background:var(--wire)
 }
-.map-action h4 {margin:0 0 2px;font-size:14px;line-height:1.7;color:#203a54}
-.map-fork {grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
-.map-fork::before {height:calc(var(--branch) / 2)}
-.map-fork::after {
-  content:"";position:absolute;inset-inline:calc(25% - 2.5px);
-  height:1px;background:var(--wire)
+.flow-review::after,.flow-result::after {
+  content:"";position:absolute;inset-inline-start:-6px;top:calc(50% - 3px);width:6px;height:6px;
+  border-top:1.5px solid var(--wire);border-right:1.5px solid var(--wire);transform:rotate(45deg);
 }
-.map-fork::after {top:calc(var(--branch) / 2)}
-.map-fork .map-action::before, .map-fork .map-action::after {
-  content:"";position:absolute;width:1px;left:50%;background:var(--wire)
+[dir="rtl"] :is(.flow-review,.flow-result)::after {transform:rotate(225deg)}
+.flow-lane::after {
+  content:"";position:absolute;pointer-events:none;inset-inline-start:100%;width:calc(var(--merge) / 2);
+  height:calc(50% + var(--row-gap) / 2);border-inline-end:1.5px solid var(--wire);
 }
-.map-fork .map-action::before {height:calc(var(--branch) / 2);bottom:calc(100% + 1px)}
-.map-fork .map-action::after {height:9px;top:calc(100% + 1px)}
-[data-channel="portal"]::after {display:none}
-.map-merge {
-  position:absolute;inset-inline:calc(25% - 2.5px);bottom:0;height:calc(var(--join) - 9px);
-  border-top:1px solid var(--wire);
+#map-broker::after {top:50%;border-block-start:1.5px solid var(--wire);border-start-end-radius:7px}
+#map-portal::after {bottom:50%;border-block-end:1.5px solid var(--wire);border-end-end-radius:7px}
+.flow-result {
+  align-self:center;padding:17px 15px;color:#fff;background:#173957;border:1px solid #11344e;
 }
-.map-merge::after {content:"";position:absolute;left:50%;width:1px;height:100%;background:var(--wire)}
-.map-end {
-  display:flex;align-items:center;gap:12px;padding:11px 19px;
-  border:1px solid #bbcddd;border-radius:12px;background:#fff;
+.flow-result::before {width:calc(var(--merge) / 2)}
+.flow-result>svg {display:block;width:26px;height:26px;color:#a7d1f7;margin-bottom:9px}
+.flow-result h3 {font-size:17px;color:white}.flow-result p {margin:7px 0 10px;color:#e1ebf7}
+.flow-result ul {list-style:none;display:grid;gap:6px;padding:10px 0 0;margin:0;border-block-start:1px solid #59788f}
+.flow-result li {color:#fff;font-size:13px;font-weight:550;line-height:1.55;display:block}
+.flow-result li::before {content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-inline-end:6px;background:#8bccf5;vertical-align:middle}
+.map-picker {display:none}
+@media(max-width:760px) {
+  .journey-map {--gap:16px;padding:14px}
+  .flow-key {display:none}
+  .flow-board,.flow-lane {display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap)}
+  .flow-rows {display:grid}
+  .journey-map[data-selected] .map-picker {display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:12px;padding:4px;border-radius:11px;background:#e2eaf2}
+  .map-picker button {cursor:pointer;min-width:0;min-height:44px;padding:5px 8px;font-size:13px;line-height:1.4;border:1px solid transparent;background:transparent;border-radius:8px;color:#36546c}
+  .map-picker button[aria-pressed="true"] {color:var(--accent);border-color:var(--brand-line);background:white;font-weight:650}
+  .journey-map[data-selected="broker"] [data-channel="portal"],.journey-map[data-selected="portal"] [data-channel="broker"] {display:none}
+  .map-channel {display:grid;grid-template-columns:auto 1fr;align-items:center;gap:5px 12px;padding:12px}
+  .map-channel>.brand-pair,.map-channel>.route-logo {grid-row:1/3;align-self:center}
+  .map-channel h3 {margin:0}.flow-result {padding:14px}
+  .flow-result>svg {float:inline-end;margin:0 0 3px}
+  .flow-result ul {display:flex;flex-wrap:wrap;gap:3px 16px}
+  .flow-lane::after {display:none}
+  .flow-review::before,.flow-result::before {inset: auto;bottom:100%;left:50%;width:1px;height:var(--gap)}
+  .journey-map :is(.flow-review,.flow-result)::after {inset:auto;top:-7px;left:calc(50% - 2.5px);transform:rotate(135deg)}
 }
-.map-end h3 {color:#193c60}
-.map-end svg {color:#29557d}
-@media(max-width:680px) {
-  .journey-map {--branch:18px;padding:17px 12px}
-  .map-lanes {grid-template-columns:1fr;gap:4px}
-  .map-lanes::before,.map-lanes::after {display:none}
-  .map-start {font-size:14px}
-  .map-start::after,.map-end::before {height:14px}
-  .journey-map[data-selected] .map-start::after {display:none}
-  .journey-map[data-selected] .map-picker {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;max-width:400px;margin:12px auto 0;padding:3px;background:#e2eaf3;border-radius:10px}
-  .map-picker button {background:transparent;border:1px solid transparent;border-radius:7px;min-height:43px;padding:4px 6px;color:#415b74;font-size:14px;cursor:pointer}
-  .map-picker button[aria-pressed="true"] {background:#fff;color:#174a82;border-color:#b4c8dd;font-weight:650}
-  .journey-map[data-selected="broker"] [data-channel="portal"], .journey-map[data-selected="portal"] [data-channel="broker"] {display:none}
-  .journey-map[data-selected] .map-lanes {margin-top:0}
-  .map-channel {padding:10px 11px;gap:9px}
-  .map-action {padding:10px}
-  .map-end {padding:9px 13px}
-}
-@media(max-width:365px) {
-  .menu {column-gap:10px}.menu a {font-size:12px}
-  .map-end {gap:8px}.map-channel h3,.map-end h3 {font-size:16px}
-  .map-action p,.map-channel p,.map-end p {font-size:13px}
-}
-
-
+@media(max-width:365px){.menu{column-gap:10px}.menu a{font-size:12px}}
 .head-actions .pdf-link {
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   min-height:44px;padding:7px 13px;border:1px solid #174fae;border-radius:10px;
@@ -171,8 +141,6 @@ section[id]{scroll-margin-top:16px}.section-title{margin:0 0 17px}.section-title
 section[id] {scroll-margin-top:82px}
 html[dir="ltr"] .steps>li::before {content:counter(journey,decimal)}
 html[dir="ltr"] .head-actions .pdf-link bdi {border-right:0;border-left:1px solid #ffffff66;padding:0 0 0 8px}
-html[dir="ltr"] .service-group summary::after {transform:rotate(45deg)}
-html[dir="ltr"] .service-group[open] summary::after {transform:rotate(225deg)}
 html[dir="ltr"] .hero::before {left:auto;right:-130px}
 @media(max-width:760px) {
   .top-inner {grid-template-columns:1fr auto;gap:5px 8px;padding-block:8px}
@@ -184,7 +152,7 @@ html[dir="ltr"] .hero::before {left:auto;right:-130px}
 @media(max-width:400px) {
   .language-picker button {padding-inline:8px}
   .head-actions {gap:6px}.head-actions .pdf-link {padding-inline:10px}
-  .hero-copy,.map-action,.map-end>div {min-width:0}
+  .hero-copy {min-width:0}
 }
 @media(max-height:440px) {
   .top {position:static}
@@ -203,10 +171,7 @@ html[dir="ltr"] .hero::before {left:auto;right:-130px}
   display:block;flex:none;box-sizing:border-box;object-fit:contain;
   padding:7px;background:#fff;border:1px solid var(--brand-edge);border-radius:11px;
 }
-.map-channel {border-color:var(--brand-line);background:var(--brand-wash)}
-.map-action {border-color:var(--brand-edge)}
-.map-action h4,.route-panel .steps h3,.route-panel .branches h3 {color:var(--accent)}
-.map-picker button[aria-pressed="true"] {color:var(--accent);border-color:var(--brand-line);background:var(--brand-wash)}
+.route-panel .steps h3,.route-panel .branches h3 {color:var(--accent)}
 .route-tabs button {
   display:flex;align-items:center;gap:11px;min-width:0;
 }
@@ -229,6 +194,43 @@ html[dir="ltr"] .hero::before {left:auto;right:-130px}
   .route-tabs .route-logo {width:32px;height:32px;padding:5px;border-radius:8px}
   .map-channel .route-logo {width:38px;height:38px;padding:6px}
 }
+/* Always-visible services, grouped by their place in the proposal. */
+.svc-catalog {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.svc-phase {--svc-accent:#225bb5;--svc-wash:#e9f1fe;--svc-rule:#d9e5f3;min-width:0;border:1px solid var(--svc-rule);border-radius:16px;background:#fff;overflow:hidden}
+.svc-phase-core {grid-column:1/-1}
+.svc-phase-future {--svc-accent:#206659;--svc-wash:#ecf6f2;--svc-rule:#dcebe5}
+.svc-phase-proposed {--svc-accent:#654886;--svc-wash:#f3eef8;--svc-rule:#e9e0f0}
+.svc-phase-head {padding:13px 17px;display:flex;align-items:center;gap:10px;background:var(--svc-wash);color:var(--svc-accent)}
+.svc-phase-head h3 {font:inherit;font-size:17px;font-weight:650;line-height:1.55;color:inherit;margin:0}
+.svc-phase-head svg {width:20px;height:20px;flex:none}
+.svc-list {margin:0;padding:0 17px;list-style:none;display:grid;gap:0 22px;align-items:stretch}
+.svc-phase-core .svc-list {grid-template-columns:repeat(3,minmax(0,1fr))}
+.svc-list li {position:relative;min-width:0;margin:0;padding:13px 0;display:grid;align-content:start;gap:3px}
+.svc-list li + li {border-top:1px solid var(--svc-rule)}
+.svc-phase-core .svc-list li:nth-child(-n+3){border-top:0}
+.svc-list strong {color:var(--ink,#172f50);font-size:15px;font-weight:650;line-height:1.65}
+.svc-list span {color:var(--sub,#4c6078);font-size:14px;line-height:1.75}
+.svc-overview-link {display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:40px;max-width:100%;padding:3px 0;color:#194e9d;text-decoration:none;font-weight:650;font-size:14px}
+.svc-overview-link:hover span{text-decoration:underline;text-underline-offset:3px}
+.svc-overview-link svg {width:17px;height:17px;flex:none}
+.svc-overview-link:focus-visible {outline:2px solid #255cb5;outline-offset:3px;border-radius:4px}
+@media(max-width:800px) {
+  .svc-phase-core .svc-list {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .svc-phase-core .svc-list li:nth-child(3) {border-top:1px solid var(--svc-rule)}
+}
+@media(max-width:590px) {
+  .svc-catalog {grid-template-columns:minmax(0,1fr);gap:12px}
+  .svc-phase-core {grid-column:auto}
+  .svc-phase-head {padding:11px 14px}
+  .svc-phase-head h3 {font-size:16px}
+  .svc-phase-core .svc-list {grid-template-columns:minmax(0,1fr)}
+  .svc-list {padding-inline:14px}
+  .svc-list li {padding:10px 0}
+  .svc-phase-core .svc-list li:nth-child(2) {border-top:1px solid var(--svc-rule)}
+}
+.hero .svc-overview-link {color:#fff;background:#ffffff12;border:1px solid #91b3cf;padding:7px 13px;border-radius:8px}
+.hero .svc-overview-link:hover {background:#ffffff24}
+.hero .svc-overview-link:focus-visible {outline-color:#fff}
 </style></head><body>
 <header class="top"><div class="shell top-inner"><div class="site-id"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iTGF5ZXJfMiIgZGF0YS1uYW1lPSJMYXllciAyIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAuOTMgMTE5LjIyIj4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLmNscy0xIHsKICAgICAgICBmaWxsOiAjMTk1N2QxOwogICAgICB9CgogICAgICAuY2xzLTIgewogICAgICAgIGZpbGw6ICNmNDlkMTE7CiAgICAgIH0KCiAgICAgIC5jbHMtMyB7CiAgICAgICAgZmlsbDogI2ZlZmVmZTsKICAgICAgfQoKICAgICAgLmNscy00IHsKICAgICAgICBmaWxsOiAjM2M1N2E1OwogICAgICB9CiAgICA8L3N0eWxlPgogIDwvZGVmcz4KICA8ZyBpZD0iTGF5ZXJfMS0yIiBkYXRhLW5hbWU9IkxheWVyIDEiPgogICAgPGc+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTYwLjU4LDM1LjNjMS4yMy4xNi45MSwyLjEtLjA3LDIuNTlxLS4zOSwxLjUtMi43NSwwLTMuMDguNjItNS4zNSwzLjY1bC0yLjQ0LDEuMDJjLS4wOCwzLjQxLS41MSw2Ljk5LTEuMzksMTAuMjlxLTQuODIsMy4zNy0xMC4yOSw1Ljg0Yy0uMTguMTcuNDYsNC43Ny41Myw1LjA2LjAyLjA3LjkxLjgxLDEuMDUuODlxNC42NiwxLjA1LDguMzgsMy44NWMzLjE5LDEuNTEsNS42NCwzLjM5LDguMjcsNS42NC42LjUxLDQuNTMsMy45Myw0LjU5LDQuMjQuMDYuMzQuMDQuNjUtLjE2Ljk1LjQ0LDEuMDYuNzksMy43My0uNDEsNC4xOGwuMDgsMzUuNzItMjMuNTItMjMuMjRMNC4xMyw2My4zOWwtNC4xMy00LjAzLDUuMjItNS4wOCw5LjA2LTguNjYsOC4xMS03LjczLDIuMTItMi4yNEw2MC41OCwzNS4zWiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik04Ny43Miw4My4yNGMtNC42Ni4xNC05LjQ0LjE0LTE0LjEzLS4wMS0uMDgsMC0uMTctLjEzLS4yNS0uM3EtLjczLS45LjYxLTEuNzJsMi42NC00LjY1YzEuNDktLjk0LDMuMTMuMDQsNC40Ni45cTEuNzYtLjAzLjA0LTEuNjQtMi43My0xLjgzLTEuMzItMy42Mi0yLjg1LjM2LTEuMjEtNC4zOGMtLjYyLTIuMjQtMS45NS0zLjc2LTQuMjItNC4zNHEtMS40MS0xLjQ5LTMuMzYtMi4yNmwtLjc1LTIuNGMtMy44NS0yLjUxLTIuNzktNy4xLjMxLTkuODFxLTEuMzctMi0uMTItMy4xLTEuNzYuMDItMy4wNS0uOTdsLTMuMjUtNi4yN2MtMS4xLjc4LTEuNzUuNzEtMi4zMS0uNTMtLjUxLjI3LS44Ny4yNi0xLjMtLjI1bC4wNy0yLjU5LS4wNS0zNS4zLDkuNDMsOS4yMiwyOS4wMywyOC42NiwyMS45NCwyMS43LTYuODQsNi42MS05LjgsOS40Mi03Ljk0LDcuNjVoLTguNjNaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTczLjM0LDgyLjkzbDE0LjM4LjMxYy0uMTYuMTUtLjQuMjktLjguMjlsLTI2LjM4LS4wM2MwLTEuMzctLjIyLTIuODMuNDEtNC4xOHExLjI4LS4wOCwyLjUsMS4zM2wxLjYyLjgsNy42Ni43MUw3My4zNCw4Mi45M1oiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0zIiBkPSJNNjAuNTEsMzcuODljLjM4LS4yMS45Mi0uNDgsMS4zNS0uNDguNDcuMDEuNzUuNTcsMS4wOCwxLjMuMTctLjM5LDEuMzgtMS4zNSwxLjYzLS44M2wxLjk5LDQuMDdjLjQuODMuNzUsMS4xNSwxLjEsMi4wOC41NywxLjUzLDQuMDUuODEsNC4yNiwxLjU5LjE3LjYyLTEuMDcuODMtMS40MywxLjI5cy44NywxLjIzLjgzLDIuMDRjLS4wMy40MS0uMzkuOTgtLjc5LDEuMTYtMS43NS43NS0yLjcxLDYuMTQtMS40Myw2Ljc1LDEuNS43MSwyLjQyLDIuMTQsMi40LDMuOTYsMS4yLjMxLDIuMTUuNzcsMi44OCwxLjcuOTIsMS4xNywyLjc4LS4xMyw0Ljc3LDQuNi41NiwxLjMxLS41LDMuMDEtLjYyLDQuMjguMzguMjUsMS4wOC4wNywxLjM5LDAsLjM5LS4xMS43My40My41OC45Ni0uMDguMy0uMjEuNzEtLjgyLDEuMjEsMS41MiwxLjE3LDIuODIsMi4zNSwzLjUsNC4xOGwtMi4zNS41M2MtLjgyLS43LTIuNzMtMS43OC0zLjc0LTEuMmwtMi40MSw0LjRjLS4zMy41OC0xLjA2LjgxLTEuMzQsMS40NS0xLjQ4LS4wMy0yLjg5LS4wOC00LjYxLS40NHMtNC4yNy45OS03Ljc4LTMuMTdjLTEuMzgtMS42NC04LTcuNDQtOS40OS04LjItMi4zMi0xLjE4LTQuMjctMi4yNC02LjM0LTMuOTVsLTUuNjItMS44OC0xLjY2LTEuMzdjLjc0LTEuNzItLjU3LTMuNTItLjM4LTUuNjZsOC43NC00LjVjMS4yMi0uNjIsMi4zNy0xLjQ5LDIuMjQtMy4wNS0uMTUtMS43LjMyLTIuOS43My00LjYzLjI1LTEuMDQtLjY3LTMuMi4zOC00LjEyLDEuMDYtLjU1LDIuNTUtLjY4LDMuMzQtMS45MS42My0uOTgsMS42OS0xLjU5LDIuNjEtMi4yNkM1OC4xNywzNS44Niw1OS4yNCwzOC42MSw2MC41MSwzNy44OVoiLz4KICAgIDwvZz4KICA8L2c+Cjwvc3ZnPg==" alt=""><span data-en="Investor Portal">بوابة المستثمر</span></div>
 <div class="language-picker" role="group" aria-label="لغة الدليل" dir="ltr" hidden data-en-label="Guide language">
@@ -237,53 +239,57 @@ html[dir="ltr"] .hero::before {left:auto;right:-130px}
 </div>
 <div class="head-actions"><a class="pdf-link" href="Investor%20Portal%20one-pager%20%28A3%20landscape%29.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.75H6A1.75 1.75 0 0 0 4.25 4.5v15A1.75 1.75 0 0 0 6 21.25h12a1.75 1.75 0 0 0 1.75-1.75V9Z"/><path d="M13.5 3v6h6M8.5 13h7m-7 3.5h5"/></svg><span data-en="Open original">فتح المستند الأصلي</span><bdi dir="ltr">PDF</bdi></a><a class="text-link" href="./index.html" data-en="Back to prototype">العودة إلى النموذج</a></div></div></header>
 <main class="shell"><section class="hero" id="overview" aria-labelledby="guide-title"><div class="hero-copy"><span class="hero-kicker" data-en="Proposal for internal review">مقترح للمراجعة الداخلية</span><h1 id="guide-title" data-en="Investor registration">مسارات تسجيل المستثمر</h1>
-<p data-en="The proposal brings the exchange’s services together in the Investor Portal, which would replace the ISX app. SuperQi handles identity and compliance checks. Investors can start in the portal or in any brokerage app within SuperQi, such as Rabih.">يقترح المستند أن تحلّ بوابة المستثمر محل تطبيق السوق وتجمع خدماته. يتمّ التحقق من هوية المستثمر والامتثال داخل سوبر كي. يبدأ المستثمر إمّا من بوابة المستثمر أو من أي تطبيق وساطة داخل سوبر كي، مثل رابح.</p></div>
+<p data-en="The proposal brings the exchange’s services together in the Investor Portal, which would replace the ISX app. SuperQi handles identity and compliance checks. Investors can start in the portal or in any brokerage app within SuperQi, such as Rabih.">يقترح المستند أن تحلّ بوابة المستثمر محل تطبيق السوق وتجمع خدماته. يتمّ التحقق من هوية المستثمر والامتثال داخل سوبر كي. يبدأ المستثمر إمّا من بوابة المستثمر أو من أي تطبيق وساطة داخل سوبر كي، مثل رابح.</p>
+<a class="svc-overview-link" href="#services"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.6"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.6"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.6"/><rect x="14" y="14" width="6.5" height="6.5" rx="1.6"/></svg><span data-en="Explore portal services">استكشف خدمات البوابة</span></a></div>
 <aside class="account-sample" aria-label="بيانات حساب المستثمر بعد التسجيل" data-en-label="Investor account details after registration"><div class="account-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="4" width="19" height="16" rx="3"/><circle cx="8" cy="10" r="2"/><path d="M4.5 16c.8-3.7 6.2-3.7 7 0M14 9h4m-4 4h4"/></svg><span data-en="The investor account after registration">حساب المستثمر بعد التسجيل</span></div><ul class="outcomes"><li><span data-en="Registration number">رقم التسجيل</span> <bdi dir="ltr">(REG)</bdi></li><li data-en="Trading number">رقم التداول</li><li data-en="Linked brokerage">شركة الوساطة المرتبطة</li></ul></aside></section>
 <nav class="menu" aria-label="أقسام الدليل" data-en-label="Guide sections"><a href="#overview" data-en="Overview">نظرة عامة</a><a href="#diagram" data-en="Flow diagram">الرسم التوضيحي</a><a href="#routes" data-en="Registration routes">مسارا التسجيل</a><a href="#services" data-en="Portal services">خدمات البوابة</a></nav>
 <section id="diagram" aria-labelledby="diagram-title">
   <header class="section-title">
-    <h2 id="diagram-title" data-en="How does the application reach the depository?">كيف يصل الطلب إلى مركز الإيداع؟</h2>
+    <h2 id="diagram-title" data-en="Registration flow">مسار طلب التسجيل</h2>
+    <p data-en="Follow either route from SuperQi to the issue of the investor’s registration and trading numbers.">تتبّع أيّاً من المسارين من سوبر كي حتى إصدار رقمي التسجيل والتداول للمستثمر.</p>
   </header>
-  <figure class="journey-map">
-    <figcaption class="map-start" data-en="Where does the investor start in SuperQi?">أين يبدأ المستثمر داخل سوبر كي؟</figcaption>
-    <div class="map-picker" role="group" aria-label="اعرض مسار التسجيل" data-en-label="Choose a registration route to view">
-      <button type="button" data-map-choice="broker" data-route-brand="rabih" aria-pressed="true" aria-controls="map-broker" data-en="Brokerage app">تطبيق الوسيط</button>
+  <figure class="journey-map" aria-labelledby="diagram-title">
+    <div class="map-picker" role="group" aria-label="اختيار مسار التسجيل" data-en-label="Choose a registration route">
+      <button type="button" data-map-choice="broker" data-route-brand="rabih" aria-pressed="true" aria-controls="map-broker" data-en="Brokerage app / SuperQi">تطبيق الوسيط / سوبر كي</button>
       <button type="button" data-map-choice="portal" data-route-brand="isx" aria-pressed="false" aria-controls="map-portal" data-en="Investor Portal">بوابة المستثمر</button>
     </div>
-    <div class="map-lanes">
-      <article class="map-lane" id="map-broker" data-channel="broker" data-route-brand="rabih">
-        <div class="map-channel">
-          <img class="route-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSI5Ny43OSAwLjEgNjEuNzIgNjEuNzIiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i2LHYp9io2K0iPgogIDxwYXRoIGZpbGw9IiM3NTY5ZTYiIGQ9Ik0gMTI4LjY2Nzk2OSAzNS44Nzg5MDYgTCAxMTEuNDc2NTYyIDU0Ljk2MDkzOCBMIDEwNC42MzI4MTIgNTQuOTc2NTYyIEwgMTA0LjYyNSA0OC4xMjg5MDYgTCAxMTIuNjc5Njg4IDQwLjEyODkwNiBDIDEyMS44MTY0MDYgMzEuNTU0Njg4IDEzNi4xNTIzNDQgMzEuNjYwMTU2IDE0NS4wMDc4MTIgNDAuNDkyMTg4IEwgMTUyLjYzMjgxMiA0OC4wOTM3NSBMIDE1Mi42MTcxODggNTQuOTc2NTYyIEwgMTQ1Ljc1IDU0Ljk0NTMxMiBaIE0gMTI4LjY2Nzk2OSAzNS44Nzg5MDYiLz4KICA8cGF0aCBmaWxsPSIjNzU2OWU2IiBkPSJNIDE1Mi41OTM3NSA2Ljk2NDg0NCBMIDE1Mi42MTcxODggMTMuODc1IEwgMTQ0LjUgMjEuOTA2MjUgQyAxMzUuNzE4NzUgMzAuMDUwNzgxIDEyMi4xNzU3ODEgMzAuMjA3MDMxIDExMy4xNzU3ODEgMjIuMjUzOTA2IEwgMTA0LjY1MjM0NCAxMy44NzEwOTQgTCAxMDQuNjYwMTU2IDYuOTg4MjgxIEwgMTExLjUxNTYyNSA3IEwgMTI4LjYyNSAyNi4wNzQyMTkgTCAxNDUuNzQyMTg4IDcuMDIzNDM4IFogTSAxNTIuNTkzNzUgNi45NjQ4NDQiLz4KICA8cGF0aCBmaWxsPSIjNzU2OWU2IiBkPSJNIDEyOC43MjI2NTYgMTMuNzkyOTY5IEwgMTIxLjc4OTA2MiA2Ljk0NTMxMiBMIDEyOC41OTc2NTYgMC4xMjEwOTQgTCAxMzUuNDg0Mzc1IDcuMDAzOTA2IFogTSAxMjguNzIyNjU2IDEzLjc5Mjk2OSIvPgogIDxwYXRoIGZpbGw9IiM3NTY5ZTYiIGQ9Ik0gMTA0LjY4NzUgMzcuODI0MjE5IEwgOTcuODAwNzgxIDMwLjkyNTc4MSBMIDEwNC42MDkzNzUgMjQuMTI1IEwgMTExLjUwMzkwNiAzMSBaIE0gMTA0LjY4NzUgMzcuODI0MjE5Ii8+CiAgPHBhdGggZmlsbD0iIzc1NjllNiIgZD0iTSAxNTIuNjc1NzgxIDM3LjgxNjQwNiBMIDE0NS43ODEyNSAzMC45MjE4NzUgTCAxNTIuNTkzNzUgMjQuMTE3MTg4IEwgMTU5LjQ4ODI4MSAzMC45OTYwOTQgWiBNIDE1Mi42NzU3ODEgMzcuODE2NDA2Ii8+CiAgPHBhdGggZmlsbD0iIzc1NjllNiIgZD0iTSAxMjguNzIyNjU2IDYxLjc4MTI1IEwgMTIxLjc4MTI1IDU0LjkyOTY4OCBMIDEyOC41OTc2NTYgNDguMTEzMjgxIEwgMTM1LjQ4NDM3NSA1NC45OTIxODggWiBNIDEyOC43MjI2NTYgNjEuNzgxMjUiLz4KPC9zdmc+Cg==" width="44" height="44" alt="رابح" data-en-alt="Rabih">
-          <div><h3 data-en="From a brokerage app">من تطبيق الوسيط</h3><p data-en="Any brokerage app in SuperQi, such as Rabih.">أي تطبيق وساطة داخل سوبر كي، مثل رابح.</p></div>
-        </div>
-        <div class="map-decisions">
-          <div class="map-action">
-            <h4 data-en="The broker is already known">الوسيط محدّد من البداية</h4>
-            <p data-en="The investor agrees to share their identity information and signs in the app. The broker sends the application directly to the depository.">يوافق المستثمر على مشاركة بيانات التحقّق ويوقّع في التطبيق. يُرسل الطلب مباشرةً إلى مركز الإيداع.</p>
-          </div>
-        </div>
-      </article>
-      <article class="map-lane" id="map-portal" data-channel="portal" data-route-brand="isx">
-        <div class="map-channel">
-          <img class="route-logo" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iTGF5ZXJfMiIgZGF0YS1uYW1lPSJMYXllciAyIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAuOTMgMTE5LjIyIj4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLmNscy0xIHsKICAgICAgICBmaWxsOiAjMTk1N2QxOwogICAgICB9CgogICAgICAuY2xzLTIgewogICAgICAgIGZpbGw6ICNmNDlkMTE7CiAgICAgIH0KCiAgICAgIC5jbHMtMyB7CiAgICAgICAgZmlsbDogI2ZlZmVmZTsKICAgICAgfQoKICAgICAgLmNscy00IHsKICAgICAgICBmaWxsOiAjM2M1N2E1OwogICAgICB9CiAgICA8L3N0eWxlPgogIDwvZGVmcz4KICA8ZyBpZD0iTGF5ZXJfMS0yIiBkYXRhLW5hbWU9IkxheWVyIDEiPgogICAgPGc+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTYwLjU4LDM1LjNjMS4yMy4xNi45MSwyLjEtLjA3LDIuNTlxLS4zOSwxLjUtMi43NSwwLTMuMDguNjItNS4zNSwzLjY1bC0yLjQ0LDEuMDJjLS4wOCwzLjQxLS41MSw2Ljk5LTEuMzksMTAuMjlxLTQuODIsMy4zNy0xMC4yOSw1Ljg0Yy0uMTguMTcuNDYsNC43Ny41Myw1LjA2LjAyLjA3LjkxLjgxLDEuMDUuODlxNC42NiwxLjA1LDguMzgsMy44NWMzLjE5LDEuNTEsNS42NCwzLjM5LDguMjcsNS42NC42LjUxLDQuNTMsMy45Myw0LjU5LDQuMjQuMDYuMzQuMDQuNjUtLjE2Ljk1LjQ0LDEuMDYuNzksMy43My0uNDEsNC4xOGwuMDgsMzUuNzItMjMuNTItMjMuMjRMNC4xMyw2My4zOWwtNC4xMy00LjAzLDUuMjItNS4wOCw5LjA2LTguNjYsOC4xMS03LjczLDIuMTItMi4yNEw2MC41OCwzNS4zWiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik04Ny43Miw4My4yNGMtNC42Ni4xNC05LjQ0LjE0LTE0LjEzLS4wMS0uMDgsMC0uMTctLjEzLS4yNS0uM3EtLjczLS45LjYxLTEuNzJsMi42NC00LjY1YzEuNDktLjk0LDMuMTMuMDQsNC40Ni45cTEuNzYtLjAzLjA0LTEuNjQtMi43My0xLjgzLTEuMzItMy42Mi0yLjg1LjM2LTEuMjEtNC4zOGMtLjYyLTIuMjQtMS45NS0zLjc2LTQuMjItNC4zNHEtMS40MS0xLjQ5LTMuMzYtMi4yNmwtLjc1LTIuNGMtMy44NS0yLjUxLTIuNzktNy4xLjMxLTkuODFxLTEuMzctMi0uMTItMy4xLTEuNzYuMDItMy4wNS0uOTdsLTMuMjUtNi4yN2MtMS4xLjc4LTEuNzUuNzEtMi4zMS0uNTMtLjUxLjI3LS44Ny4yNi0xLjMtLjI1bC4wNy0yLjU5LS4wNS0zNS4zLDkuNDMsOS4yMiwyOS4wMywyOC42NiwyMS45NCwyMS43LTYuODQsNi42MS05LjgsOS40Mi03Ljk0LDcuNjVoLTguNjNaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTczLjM0LDgyLjkzbDE0LjM4LjMxYy0uMTYuMTUtLjQuMjktLjguMjlsLTI2LjM4LS4wM2MwLTEuMzctLjIyLTIuODMuNDEtNC4xOHExLjI4LS4wOCwyLjUsMS4zM2wxLjYyLjgsNy42Ni43MUw3My4zNCw4Mi45M1oiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0zIiBkPSJNNjAuNTEsMzcuODljLjM4LS4yMS45Mi0uNDgsMS4zNS0uNDguNDcuMDEuNzUuNTcsMS4wOCwxLjMuMTctLjM5LDEuMzgtMS4zNSwxLjYzLS44M2wxLjk5LDQuMDdjLjQuODMuNzUsMS4xNSwxLjEsMi4wOC41NywxLjUzLDQuMDUuODEsNC4yNiwxLjU5LjE3LjYyLTEuMDcuODMtMS40MywxLjI5cy44NywxLjIzLjgzLDIuMDRjLS4wMy40MS0uMzkuOTgtLjc5LDEuMTYtMS43NS43NS0yLjcxLDYuMTQtMS40Myw2Ljc1LDEuNS43MSwyLjQyLDIuMTQsMi40LDMuOTYsMS4yLjMxLDIuMTUuNzcsMi44OCwxLjcuOTIsMS4xNywyLjc4LS4xMyw0Ljc3LDQuNi41NiwxLjMxLS41LDMuMDEtLjYyLDQuMjguMzguMjUsMS4wOC4wNywxLjM5LDAsLjM5LS4xMS43My40My41OC45Ni0uMDguMy0uMjEuNzEtLjgyLDEuMjEsMS41MiwxLjE3LDIuODIsMi4zNSwzLjUsNC4xOGwtMi4zNS41M2MtLjgyLS43LTIuNzMtMS43OC0zLjc0LTEuMmwtMi40MSw0LjRjLS4zMy41OC0xLjA2LjgxLTEuMzQsMS40NS0xLjQ4LS4wMy0yLjg5LS4wOC00LjYxLS40NHMtNC4yNy45OS03Ljc4LTMuMTdjLTEuMzgtMS42NC04LTcuNDQtOS40OS04LjItMi4zMi0xLjE4LTQuMjctMi4yNC02LjM0LTMuOTVsLTUuNjItMS44OC0xLjY2LTEuMzdjLjc0LTEuNzItLjU3LTMuNTItLjM4LTUuNjZsOC43NC00LjVjMS4yMi0uNjIsMi4zNy0xLjQ5LDIuMjQtMy4wNS0uMTUtMS43LjMyLTIuOS43My00LjYzLjI1LTEuMDQtLjY3LTMuMi4zOC00LjEyLDEuMDYtLjU1LDIuNTUtLjY4LDMuMzQtMS45MS42My0uOTgsMS42OS0xLjU5LDIuNjEtMi4yNkM1OC4xNywzNS44Niw1OS4yNCwzOC42MSw2MC41MSwzNy44OVoiLz4KICAgIDwvZz4KICA8L2c+Cjwvc3ZnPg==" width="44" height="44" alt="سوق العراق للأوراق المالية" data-en-alt="Iraq Stock Exchange">
-          <div><h3 data-en="From the Investor Portal">من بوابة المستثمر</h3><p data-en="The investor completes identity checks, then chooses a broker.">يُكمل المستثمر التحقّق ثم يختار شركة الوساطة.</p></div>
-        </div>
-        <div class="map-decisions map-fork">
-          <div class="map-action">
-            <h4 data-en="Broker in SuperQi">وسيط داخل سوبر كي</h4>
-            <p data-en="In the Rabih example, acceptance is automatic.">في مثال رابح، يُقبل الطلب تلقائياً.</p>
-          </div>
-          <div class="map-action">
-            <h4 data-en="Broker outside SuperQi">وسيط خارج سوبر كي</h4>
-            <p data-en="The broker reviews the investor’s details and approves the application.">يراجع الوسيط بيانات المستثمر ويوافق على الطلب.</p>
-          </div>
-        </div>
-        <span class="map-merge" aria-hidden="true"></span>
-      </article>
+    <div class="flow-key" aria-hidden="true">
+      <div><span data-en="Starting point">نقطة البداية</span><span data-en="Review and approval">المراجعة والموافقة</span></div>
+      <span data-en="Registration result">نتيجة التسجيل</span>
     </div>
-    <div class="map-end">
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 9 9-6 9 6M3 9h18M5 19h14M3 21h18M6.5 10v7m5.5-7v7m5.5-7v7"/></svg>
-      <div><h3 data-en="Iraqi Central Securities Depository">مركز الإيداع العراقي</h3><p><span data-en="Issues the registration number">يُصدر رقم التسجيل</span> <bdi dir="ltr">(REG)</bdi> <span data-en="and the trading number.">ورقم التداول.</span></p></div>
+    <div class="flow-board">
+      <div class="flow-rows">
+        <article class="flow-lane" id="map-broker" data-channel="broker" data-route-brand="rabih" aria-labelledby="flow-broker-title">
+          <div class="map-channel">
+            <span class="brand-pair"><img class="route-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSI5Ny43OSAwLjEgNjEuNzIgNjEuNzIiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i2LHYp9io2K0iPgogIDxwYXRoIGZpbGw9IiM3NTY5ZTYiIGQ9Ik0gMTI4LjY2Nzk2OSAzNS44Nzg5MDYgTCAxMTEuNDc2NTYyIDU0Ljk2MDkzOCBMIDEwNC42MzI4MTIgNTQuOTc2NTYyIEwgMTA0LjYyNSA0OC4xMjg5MDYgTCAxMTIuNjc5Njg4IDQwLjEyODkwNiBDIDEyMS44MTY0MDYgMzEuNTU0Njg4IDEzNi4xNTIzNDQgMzEuNjYwMTU2IDE0NS4wMDc4MTIgNDAuNDkyMTg4IEwgMTUyLjYzMjgxMiA0OC4wOTM3NSBMIDE1Mi42MTcxODggNTQuOTc2NTYyIEwgMTQ1Ljc1IDU0Ljk0NTMxMiBaIE0gMTI4LjY2Nzk2OSAzNS44Nzg5MDYiLz4KICA8cGF0aCBmaWxsPSIjNzU2OWU2IiBkPSJNIDE1Mi41OTM3NSA2Ljk2NDg0NCBMIDE1Mi42MTcxODggMTMuODc1IEwgMTQ0LjUgMjEuOTA2MjUgQyAxMzUuNzE4NzUgMzAuMDUwNzgxIDEyMi4xNzU3ODEgMzAuMjA3MDMxIDExMy4xNzU3ODEgMjIuMjUzOTA2IEwgMTA0LjY1MjM0NCAxMy44NzEwOTQgTCAxMDQuNjYwMTU2IDYuOTg4MjgxIEwgMTExLjUxNTYyNSA3IEwgMTI4LjYyNSAyNi4wNzQyMTkgTCAxNDUuNzQyMTg4IDcuMDIzNDM4IFogTSAxNTIuNTkzNzUgNi45NjQ4NDQiLz4KICA8cGF0aCBmaWxsPSIjNzU2OWU2IiBkPSJNIDEyOC43MjI2NTYgMTMuNzkyOTY5IEwgMTIxLjc4OTA2MiA2Ljk0NTMxMiBMIDEyOC41OTc2NTYgMC4xMjEwOTQgTCAxMzUuNDg0Mzc1IDcuMDAzOTA2IFogTSAxMjguNzIyNjU2IDEzLjc5Mjk2OSIvPgogIDxwYXRoIGZpbGw9IiM3NTY5ZTYiIGQ9Ik0gMTA0LjY4NzUgMzcuODI0MjE5IEwgOTcuODAwNzgxIDMwLjkyNTc4MSBMIDEwNC42MDkzNzUgMjQuMTI1IEwgMTExLjUwMzkwNiAzMSBaIE0gMTA0LjY4NzUgMzcuODI0MjE5Ii8+CiAgPHBhdGggZmlsbD0iIzc1NjllNiIgZD0iTSAxNTIuNjc1NzgxIDM3LjgxNjQwNiBMIDE0NS43ODEyNSAzMC45MjE4NzUgTCAxNTIuNTkzNzUgMjQuMTE3MTg4IEwgMTU5LjQ4ODI4MSAzMC45OTYwOTQgWiBNIDE1Mi42NzU3ODEgMzcuODE2NDA2Ii8+CiAgPHBhdGggZmlsbD0iIzc1NjllNiIgZD0iTSAxMjguNzIyNjU2IDYxLjc4MTI1IEwgMTIxLjc4MTI1IDU0LjkyOTY4OCBMIDEyOC41OTc2NTYgNDguMTEzMjgxIEwgMTM1LjQ4NDM3NSA1NC45OTIxODggWiBNIDEyOC43MjI2NTYgNjEuNzgxMjUiLz4KPC9zdmc+Cg==" width="44" height="44" alt="رابح" data-en-alt="Rabih"><img class="qi-mark" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAD8AAABACAYAAACtK6/LAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAP6ADAAQAAAABAAAAQAAAAADkZ78WAAAQ/ElEQVRoBc2bCXRc5XXH/+/NIo1Giy0vEt7AeCVgg2VDC24anEBIk0BbtzU9zYnTg4tLzgnktLRpCAfq0pqwNCcoBPBpoAGfpiGEpi0F4x4gppzEpca2sBwveAVsy6tkydpne/3dZ41iE828N5Lt9tqjNzPve/e72/e/91vG0QUgb53Ke8dqnLK6KJNVneuqNifVOVKN46o9l9axSFStGelYzFHL0TadmLpIfedbNPo/9+RtVEU6opn90kK4L5SnK+RokuOoOhpRJBLhW8//z9cQf7JZ/5XJ5tSJcT7k/i88Vz+Pl/Hq0h5ngXqs6bmkc6a858lt3aKLko6W4tWbXWkO3qz0FcOlKCXa+K9CCmAc2SvKw26UVrTHKJ1eTs08/nJvTqvHvqQjzgrxceQ0YuUJ6WhbQjMTFVrqeFqC0FMRVoS3cudARKJARItvFAy418vqR1lXqze1ae+iRcKsw6dhK48Xnfa3dXGsQsujeNuNaKIpnBmROMUViRINMQxBPwcx7D86KT2duFoHiRZipHQalvJtG1UTd/XbhPVfMn6vMIVN8QtFFgmGGzjg3f5+PVpdqf9wZquz1P5LUt683b9Jl2Zjuodw/CIPx1PpUrs8d+3jMZ9XL7jwnOvp4cQ8vV8K99DKb9um+JR+XUvofROrX9ufKg5epQgxkrYGkGVxHxj/Czz4xvas3lmwQKFcEkp5S11dMX2WHPyIE9FUQu3/HZWX+QD7Xjatr7X16bXJ16k3SMhA5b1tquxM6fdiUT1M47r/yzAPUsYiIOfpIPhzd2VGLwfVBkWVP/KfSlbW6xayTSPhNS49AiQ3gIrAyK4Wqj4ZRg+8txrAL3RIj3YdLhkOwOtQxtNXK7u1xikSAXkxfqWv3WtUVjdBN8ZcPYGwU4bjcUNlS08ok8NwbSSkPQDlLvL1AYZPG52n0DnOWK2lj8l8nsHnGURZLUZyh5tFyjBA1tPeXFZfTmb1JhEwJAYMqTyWc3u3aAFeeQohGgzcSiGE94kQ/BBer7tZvaJqbUh06GghQewBsCXWVqb6eFrXuI4+5zm6EWNNMiFLjboyw4Cs/hvZv1IzX00Y1+LsLBpS+faNmkb4rMRrt/aVAG5WjRHaHlbfSVfPRRy9UD5X7w/V8VlSDPFhxQq5X1+sSwiNPySNLYX3LJSxMR2afANk9FxfTitGD5EGf0X5jvWqLUvqNobeQ4RnxMZiGPJDPKKuVEZP8v4fyudob5jnwrQ59a5mEkx3RGNazlBIhi2oMLphTJqZwN19Ga2uXaCOM/vDV78kFI24cV2ZyelOQj6U4n4Hp7kcJMTuPdyi+8+l4iZd9VXa1dqje1MpPSBXhw04rd8gMsfRLEbA3IXx5vD5LH0HRudpNtTqk8uTWoq1poQJ9wHFLRK3M5n5elUDY/s80UDefqRni/bR30qGwQzqeycoMg0rCP/pXkR/1PaOPkC8A3kRBy3h7VaZU6b5hPpiLBxIpjgCmOLNCHFnct75U/xMYSqu1IvZlL6K4NuQwQsTARmwPp3VrcmE5lqlmuc3qHx/ryYyWfkDgK46DKgMKL/Ty+ieqnl6M8/wQlxrrtHavrTuA1D3hFEeh4r0V8uU+/cnnNKEvIy+8pZiUjl9DJS+KUw+N1THSB8yxhsr52ttntmFvI5eoH8DXL9TFtVBw4AgSuP9VFafi8U009YgrL3/WGtK4+MR3RCPa1TQAoQpzkrLKRR/uaZczwZ1ej7vV5/S00TAq2CULX0VJfM+DhsHoH+yO6mx1th/hNR0ETc/ZXm0GA0ArDXbTvr4rnO5QqBDMY4ju+ewyJlGDobpTjgBP8XJVphodUM6pnpr6dqMDWtcDmrODMqfZl2qt2OUq/9aNV87ind1Ye7WzlcziP5SPKrjQd4H9Kzquzzqaba3X+Vub1Sj8fx8xkI8KG1g2lx/RvviGb14YVQL1wvzhB+DVe/Tuqj3Tb9YXOXo2nCiVaMpuzWKcJgXtB5qVmVstXN5q/xq7Qsn1oVpVTVXu4jonyNjR5D3TSKAfV65o1Euxd84LDKNqi6QGPPHsO1PAxsGNDC0bdmosd4eTWa9oJb+mf8NnyzfI/86IvhYEBebLjOLnMGeQG2UHZNJAMZYp4jylkuJjmx/Tgfx/LtBHRS63/q2qskon+6J6Is1nuZ3daqK2dspp1kbTjVrdV+r3hi/SF2Fni/2fa5fm/sjasE5063+KhT/hvq0qUPviS7xP4HZW6zYeDfladON4jsr5+lEMSEK3WvdoMll5dT9ZfoeoHkLPCfyquY1Cd6LExE9k6zVPV3bTiNxIT6Fvh9zUEfQYRdDs8fkLUSmJ4qXUyBdZGN+clCRYLzYjOgiQvbBuJBRC/UnSudqcuwy6oPbQeZRNm+wzGI1hV0HPo9hvN6RSek2b4uSBZkVuOEsYSfQ036U7yqmvD1u6w3oVOcS/w1+KBRgmv+axj2E6If5z6VcT3VqIetrv0WP1YXSqU1A6KO2gnbdWf16KfzzbX35nOCFS/M+CyXTXd7MClozM1djpDSwdDLfUdgrgBbn+bmkolmFFM/zMjkoQ2dnHaafAyVo/l6oq+svldnSWFEyZ5PvZ7pcDW2LE/dpl/XSpVd0nV0+qNUBmMmgfhhWNqaqmIDUn6wqPfTpo8+Aubgy9IEy0Ggw7PySV1k6RhgWjK4p/TnUNngKReYIF3A4GQQQxpLxFMEziVCcz2h0UOrCwodB2EAgog+jTvDo8JsHS9+Pz0WUADQDawYrhOjqhMub98KgPcLH8UXtGXqFenu5TX4cNYP2OylCihJIbVtP2zOOti4azvazpzFM1eJB7vf1jWinhX2TdRpEhEkFhpoc1G6o+73lWs8W1xqM105OH5Is/YDAJ3r7tIYC6O0hGwV8SWUzhdBPEtGBRJ7f55LoDwSlOhsfjMMkJeGl3oqzFwEDe6HBOLaPsfIz8FjF7KvV9tXMCBZ+dk3wmX33Y9x/kknK9/PbTN4OjTm1SR/v2aolXe/qppPrNKpQf8gYQcxLKXOTxdDCooJFEGty1OWUwyHSS6bYuDdLsg5mhcfMrt89vRBQSIhC3ycb1NJ1Uit70rqNnP4iqeYD2raBvPuZav6wu19/3JHSw1VX6tjxn6mKTZOlvSmtZRb2BrtGPyI6X42N1lu9zfqClckf7aftF5qADjNIlwnLGgUJ7fnfgwEOR2F6AAFOADb1zHaGJB8ZAZLyqCZgqCtp9NqQDQO+HKjbX4Lfy9qkKlXwL6ZuTVdXhXN6Xnl8p6qSfVrOSY+/gF29LaayAmVL1Q64YcvPqyiT69hfeLbmOvL6AMUyamCVtp56wmqXgmRDHAMdIZ0ecjN9KB7R3jDjHo7j8dgnC3IOeQNFcoR2h/MxssAMJjYDiiO0E+vRp5HlS7yvZ6lsMIJNIfvM0KgEsB5wErrNNlisS+5ZyN/IvbogEQzsKLN3OVGddFnUa2fwN4HmRQnGtl82mqMov2nbWUUbD/Nm5042KD39BiF5mS04DkVWJaJskszxN5EyLetgSmzt8OQ+S6cD6XKoR3/5navN4E27m+7QSQywkfBK44GixG0XVJ5GpCwp2nCYN51e1UXjmoB3WGkqTH6ZTPaJxLQiktKyzg0axfJ5IxnlWzinpVAUm34Ytac/raZkOcrX36RuAMI2AHYF5WHLCnhlPKevfodDSXMKizfMO2xLI1+IxDswKzQDRLSCNUjfAGv3qLGvT4+SQYY0gD+bc7U1mtN7DLd+P9jZzm7Bm69b6glBDu0ug9FX9nOsNET70E3ctFpB/uMYuZjjB/nZRAjHVRApK9wy/clnLtao6gZ9Bwc9jAEOFYiA172YjhoTX92KnI4znl8DKU8GGcDGPsJVka8/W1utZYOSnIM3FfN1lMnTO+zGfmBeCkO+ASgVwK2/xgC3MwRGV87V46n+sw1ghiDkjzA7Xcf9VuPtKw/yptl22kHYryWdBJKFP8aaRNs7T23WLYEPhGxgqE+Vtiab0U94pNuQOQwNGsDV/QyB5Yc3aQwrTt9N9emhfASYMdHvlUhOu+nHn/kNsq8Z5Rc7tgQcagXUUg9RMBOL/l1Xk24MI2SYNpXX6Egko0Z4fx/07inJAEy8kOe+yoiWd5oBGvQEGPBQeZwzOlm1siX3E8bp4bwcg8obALCIsJnweTGM933lycswugKEbaSzxXmmI70mFrAPmNGj8HmGYVhaBOSUwMP3YYQ/NQOAAU/0kgWI1MeoFJstyvPymfCD5L2gSN9sLQREngV2p/JAIFn6MIhGyBbCr/Fkrx4PcwYukDENyChTcMTdOGQZkZC04RaGbHwjUx91/kqG86rqBTqBs2z6fhaHQc8bU1sE7O/QVmZXj4O3Rev9vBAWASYU1wksS98/OqmH+rZoVv7+SK4cI/mQ3P338PcjwIwchnwMyKmcCLiXqLzj8Fsa91HFjc+Q7Nq3aCoLb39LEfGFUk5bmnBmdQyxm9c/gSrPr92lvUtsZbVE8tfwrvfly3CiYhJ1+92M/y8DhvGiE5cz+jG8ICL7Ocezkq9XcXLk+Bm3h1YewZ2OJs0vi+gJlqyvKcUAxtxPUxgCDxym/zfAklcA2/9hYnTIKbKza6dDOjr8dfxrMeTnCSj7acrTyQ79uLdW9TYc8ebHAa+4pdww5BsgggHSepD2T51pgCE9b0zt+Ma0nK6nk1VYbypZoGRiAiFytg0LD/xot/obJrsxxgFSms3I0vCPo2gtawVTaD4Dw09lI2VUHuX5vI38/GCyXS/YjxoqKvQYLvsEhi3JAGSOFM88yHB+Mm+Agsqbpt56JboS+jzW/jYNJ1I5DZtMGRsSdkUQP+SsjDMBUNB/2X4hs0YfQ/IdYQgDr+0YYGXyKj3ftVmzeL6R/P2JkiMAAxA9D7Ki/FT9Qh0rqrwJ4J+4dnQzHvwWETDRppUXmvIGIGUtrWlQU+dW6oucGjHm9cMxAPa9P9erpwOVN0UPEAG1CX+e/QhzgJlhjqmdawOZAQjZtwiOP6+YgwGaNYNAaiQNLiJiQg8BIsaKMztgsZTng+nbzyiz+HbtG5XRRkLOjqZeEjbnBnMP18IADgNcTKa+rLtFzRxM3NZ3QBuYA85mWE5m5ERt+ASR8UH+pC2WhvL8mQx7m3RJztFfEXJf4vvEcIDwTH6lviflKZfRz3Ku/uyVHWpaNFXT2d97DCxZxBAoM+WCyFIyhjpSsvLG2GOdrbsHIIzpaxQPVxFCF/QHRiC+MPrbPb26a8zV2sRMbjozukYiIJQBwC6jA6cv/vvwf+yXTJy4fB4r30wB8QDMDtjys42n80XmJasfEpyfTKe0D4O/ig2O8LVX/WssxHi6C1l+igH6B5QrKIrxoc0Ph+X5M7muYzd1fq2mgb5LWXO/lfCbZmOPEDRgGTGZIvZbOsuJ8NwB6P1z2tEPaubqg4+WrB2bNJ3aopGS9lOFhoApDl4dAiiXjlj5vHbeCrknblF9IspPzogIgHEuXqgyoRmjfu72y1IMMxQu+YLwx8aj1QM86z+Dh9t5rgk+/55L6wccgWtF6aFY+KL4BojoMYbkDZTCZeaEPA3MVnuIkG9kurTa7zN/81xdOWxUMYbN/5SjhRjhWiJhDnsDk0mT1URGjJe/W5PvzyJkoMDhTKF/4su82ozC6/Hk+pYT2j+1hF9V9zIbzMXBI49IjGis9YfCth22k2LpUfr6Fzt7f16UzyuVv9rvdSbU+5uIdSwjjc9EOAaWZcPCdlTZT2d3tYdoPIk/jzHbPpJM8vubInOAPN9iVwzuUA3OxngN1h+H7t9v79E7ddfpeD5y/hfBv5s7K4aUfQAAAABJRU5ErkJggg==" alt="" width="17" height="17"></span>
+            <h3 id="flow-broker-title" data-en="Brokerage app / SuperQi">تطبيق الوسيط / سوبر كي</h3>
+            <p data-en="Start in any brokerage app in SuperQi, such as Rabih.">يبدأ المستثمر من أي تطبيق وساطة داخل سوبر كي، مثل رابح.</p>
+          </div>
+          <div class="flow-review">
+            <h4 data-en="The broker is already selected">الوسيط محدّد من البداية</h4>
+            <p data-en="The investor agrees to share their verified details and signs in the app. The broker sends the request directly to the depository.">يوافق المستثمر على مشاركة بياناته المتحقّق منها ويوقّع داخل التطبيق. يرسل الوسيط الطلب مباشرةً إلى مركز الإيداع.</p>
+          </div>
+        </article>
+        <article class="flow-lane" id="map-portal" data-channel="portal" data-route-brand="isx" aria-labelledby="flow-portal-title">
+          <div class="map-channel">
+            <img class="route-logo" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iTGF5ZXJfMiIgZGF0YS1uYW1lPSJMYXllciAyIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAuOTMgMTE5LjIyIj4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLmNscy0xIHsKICAgICAgICBmaWxsOiAjMTk1N2QxOwogICAgICB9CgogICAgICAuY2xzLTIgewogICAgICAgIGZpbGw6ICNmNDlkMTE7CiAgICAgIH0KCiAgICAgIC5jbHMtMyB7CiAgICAgICAgZmlsbDogI2ZlZmVmZTsKICAgICAgfQoKICAgICAgLmNscy00IHsKICAgICAgICBmaWxsOiAjM2M1N2E1OwogICAgICB9CiAgICA8L3N0eWxlPgogIDwvZGVmcz4KICA8ZyBpZD0iTGF5ZXJfMS0yIiBkYXRhLW5hbWU9IkxheWVyIDEiPgogICAgPGc+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTYwLjU4LDM1LjNjMS4yMy4xNi45MSwyLjEtLjA3LDIuNTlxLS4zOSwxLjUtMi43NSwwLTMuMDguNjItNS4zNSwzLjY1bC0yLjQ0LDEuMDJjLS4wOCwzLjQxLS41MSw2Ljk5LTEuMzksMTAuMjlxLTQuODIsMy4zNy0xMC4yOSw1Ljg0Yy0uMTguMTcuNDYsNC43Ny41Myw1LjA2LjAyLjA3LjkxLjgxLDEuMDUuODlxNC42NiwxLjA1LDguMzgsMy44NWMzLjE5LDEuNTEsNS42NCwzLjM5LDguMjcsNS42NC42LjUxLDQuNTMsMy45Myw0LjU5LDQuMjQuMDYuMzQuMDQuNjUtLjE2Ljk1LjQ0LDEuMDYuNzksMy43My0uNDEsNC4xOGwuMDgsMzUuNzItMjMuNTItMjMuMjRMNC4xMyw2My4zOWwtNC4xMy00LjAzLDUuMjItNS4wOCw5LjA2LTguNjYsOC4xMS03LjczLDIuMTItMi4yNEw2MC41OCwzNS4zWiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik04Ny43Miw4My4yNGMtNC42Ni4xNC05LjQ0LjE0LTE0LjEzLS4wMS0uMDgsMC0uMTctLjEzLS4yNS0uM3EtLjczLS45LjYxLTEuNzJsMi42NC00LjY1YzEuNDktLjk0LDMuMTMuMDQsNC40Ni45cTEuNzYtLjAzLjA0LTEuNjQtMi43My0xLjgzLTEuMzItMy42Mi0yLjg1LjM2LTEuMjEtNC4zOGMtLjYyLTIuMjQtMS45NS0zLjc2LTQuMjItNC4zNHEtMS40MS0xLjQ5LTMuMzYtMi4yNmwtLjc1LTIuNGMtMy44NS0yLjUxLTIuNzktNy4xLjMxLTkuODFxLTEuMzctMi0uMTItMy4xLTEuNzYuMDItMy4wNS0uOTdsLTMuMjUtNi4yN2MtMS4xLjc4LTEuNzUuNzEtMi4zMS0uNTMtLjUxLjI3LS44Ny4yNi0xLjMtLjI1bC4wNy0yLjU5LS4wNS0zNS4zLDkuNDMsOS4yMiwyOS4wMywyOC42NiwyMS45NCwyMS43LTYuODQsNi42MS05LjgsOS40Mi03Ljk0LDcuNjVoLTguNjNaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTczLjM0LDgyLjkzbDE0LjM4LjMxYy0uMTYuMTUtLjQuMjktLjguMjlsLTI2LjM4LS4wM2MwLTEuMzctLjIyLTIuODMuNDEtNC4xOHExLjI4LS4wOCwyLjUsMS4zM2wxLjYyLjgsNy42Ni43MUw3My4zNCw4Mi45M1oiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0zIiBkPSJNNjAuNTEsMzcuODljLjM4LS4yMS45Mi0uNDgsMS4zNS0uNDguNDcuMDEuNzUuNTcsMS4wOCwxLjMuMTctLjM5LDEuMzgtMS4zNSwxLjYzLS44M2wxLjk5LDQuMDdjLjQuODMuNzUsMS4xNSwxLjEsMi4wOC41NywxLjUzLDQuMDUuODEsNC4yNiwxLjU5LjE3LjYyLTEuMDcuODMtMS40MywxLjI5cy44NywxLjIzLjgzLDIuMDRjLS4wMy40MS0uMzkuOTgtLjc5LDEuMTYtMS43NS43NS0yLjcxLDYuMTQtMS40Myw2Ljc1LDEuNS43MSwyLjQyLDIuMTQsMi40LDMuOTYsMS4yLjMxLDIuMTUuNzcsMi44OCwxLjcuOTIsMS4xNywyLjc4LS4xMyw0Ljc3LDQuNi41NiwxLjMxLS41LDMuMDEtLjYyLDQuMjguMzguMjUsMS4wOC4wNywxLjM5LDAsLjM5LS4xMS43My40My41OC45Ni0uMDguMy0uMjEuNzEtLjgyLDEuMjEsMS41MiwxLjE3LDIuODIsMi4zNSwzLjUsNC4xOGwtMi4zNS41M2MtLjgyLS43LTIuNzMtMS43OC0zLjc0LTEuMmwtMi40MSw0LjRjLS4zMy41OC0xLjA2LjgxLTEuMzQsMS40NS0xLjQ4LS4wMy0yLjg5LS4wOC00LjYxLS40NHMtNC4yNy45OS03Ljc4LTMuMTdjLTEuMzgtMS42NC04LTcuNDQtOS40OS04LjItMi4zMi0xLjE4LTQuMjctMi4yNC02LjM0LTMuOTVsLTUuNjItMS44OC0xLjY2LTEuMzdjLjc0LTEuNzItLjU3LTMuNTItLjM4LTUuNjZsOC43NC00LjVjMS4yMi0uNjIsMi4zNy0xLjQ5LDIuMjQtMy4wNS0uMTUtMS43LjMyLTIuOS43My00LjYzLjI1LTEuMDQtLjY3LTMuMi4zOC00LjEyLDEuMDYtLjU1LDIuNTUtLjY4LDMuMzQtMS45MS42My0uOTgsMS42OS0xLjU5LDIuNjEtMi4yNkM1OC4xNywzNS44Niw1OS4yNCwzOC42MSw2MC41MSwzNy44OVoiLz4KICAgIDwvZz4KICA8L2c+Cjwvc3ZnPg==" width="44" height="44" alt="سوق العراق للأوراق المالية" data-en-alt="Iraq Stock Exchange">
+            <h3 id="flow-portal-title" data-en="Investor Portal">بوابة المستثمر</h3>
+            <p data-en="Complete identity verification, then choose a broker.">يُكمل المستثمر التحقّق من هويته، ثم يختار شركة الوساطة.</p>
+          </div>
+          <div class="flow-review flow-options">
+            <div><h4 data-en="Broker in SuperQi">وسيط داخل سوبر كي</h4>
+            <p data-en="In the Rabih example, the broker accepts the investor automatically.">في مثال رابح، يقبل الوسيط المستثمر تلقائياً.</p></div>
+            <div><h4 data-en="Broker outside SuperQi">وسيط خارج سوبر كي</h4>
+            <p data-en="The broker reviews the application and approves it before submission.">يراجع الوسيط الطلب ويوافق عليه قبل إرساله إلى مركز الإيداع.</p></div>
+          </div>
+        </article>
+      </div>
+      <div class="flow-result">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9 12 3l9 6M3 9h18M5 19h14M3 21h18M6 10v6m6-6v6m6-6v6"/></svg>
+        <h3 data-en="Iraqi Central Securities Depository">مركز الإيداع العراقي</h3>
+        <p data-en="Issues both investor numbers">يُصدر رقمَي المستثمر</p>
+        <ul><li><span data-en="Registration number">رقم التسجيل</span> <bdi dir="ltr">(REG)</bdi></li><li data-en="Trading number">رقم التداول</li></ul>
+      </div>
     </div>
   </figure>
 </section>
@@ -295,10 +301,10 @@ html[dir="ltr"] .hero::before {left:auto;right:-130px}
   </header>
   <div class="route-tabs" role="tablist" aria-label="نقطة بداية التسجيل" data-en-label="Registration starting point">
     <button type="button" role="tab" id="tab-broker" aria-controls="panel-broker" aria-selected="true" data-route="broker" data-route-brand="rabih">
-      <img class="route-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSI5Ny43OSAwLjEgNjEuNzIgNjEuNzIiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i2LHYp9io2K0iPgogIDxwYXRoIGZpbGw9IiM3NTY5ZTYiIGQ9Ik0gMTI4LjY2Nzk2OSAzNS44Nzg5MDYgTCAxMTEuNDc2NTYyIDU0Ljk2MDkzOCBMIDEwNC42MzI4MTIgNTQuOTc2NTYyIEwgMTA0LjYyNSA0OC4xMjg5MDYgTCAxMTIuNjc5Njg4IDQwLjEyODkwNiBDIDEyMS44MTY0MDYgMzEuNTU0Njg4IDEzNi4xNTIzNDQgMzEuNjYwMTU2IDE0NS4wMDc4MTIgNDAuNDkyMTg4IEwgMTUyLjYzMjgxMiA0OC4wOTM3NSBMIDE1Mi42MTcxODggNTQuOTc2NTYyIEwgMTQ1Ljc1IDU0Ljk0NTMxMiBaIE0gMTI4LjY2Nzk2OSAzNS44Nzg5MDYiLz4KICA8cGF0aCBmaWxsPSIjNzU2OWU2IiBkPSJNIDE1Mi41OTM3NSA2Ljk2NDg0NCBMIDE1Mi42MTcxODggMTMuODc1IEwgMTQ0LjUgMjEuOTA2MjUgQyAxMzUuNzE4NzUgMzAuMDUwNzgxIDEyMi4xNzU3ODEgMzAuMjA3MDMxIDExMy4xNzU3ODEgMjIuMjUzOTA2IEwgMTA0LjY1MjM0NCAxMy44NzEwOTQgTCAxMDQuNjYwMTU2IDYuOTg4MjgxIEwgMTExLjUxNTYyNSA3IEwgMTI4LjYyNSAyNi4wNzQyMTkgTCAxNDUuNzQyMTg4IDcuMDIzNDM4IFogTSAxNTIuNTkzNzUgNi45NjQ4NDQiLz4KICA8cGF0aCBmaWxsPSIjNzU2OWU2IiBkPSJNIDEyOC43MjI2NTYgMTMuNzkyOTY5IEwgMTIxLjc4OTA2MiA2Ljk0NTMxMiBMIDEyOC41OTc2NTYgMC4xMjEwOTQgTCAxMzUuNDg0Mzc1IDcuMDAzOTA2IFogTSAxMjguNzIyNjU2IDEzLjc5Mjk2OSIvPgogIDxwYXRoIGZpbGw9IiM3NTY5ZTYiIGQ9Ik0gMTA0LjY4NzUgMzcuODI0MjE5IEwgOTcuODAwNzgxIDMwLjkyNTc4MSBMIDEwNC42MDkzNzUgMjQuMTI1IEwgMTExLjUwMzkwNiAzMSBaIE0gMTA0LjY4NzUgMzcuODI0MjE5Ii8+CiAgPHBhdGggZmlsbD0iIzc1NjllNiIgZD0iTSAxNTIuNjc1NzgxIDM3LjgxNjQwNiBMIDE0NS43ODEyNSAzMC45MjE4NzUgTCAxNTIuNTkzNzUgMjQuMTE3MTg4IEwgMTU5LjQ4ODI4MSAzMC45OTYwOTQgWiBNIDE1Mi42NzU3ODEgMzcuODE2NDA2Ii8+CiAgPHBhdGggZmlsbD0iIzc1NjllNiIgZD0iTSAxMjguNzIyNjU2IDYxLjc4MTI1IEwgMTIxLjc4MTI1IDU0LjkyOTY4OCBMIDEyOC41OTc2NTYgNDguMTEzMjgxIEwgMTM1LjQ4NDM3NSA1NC45OTIxODggWiBNIDEyOC43MjI2NTYgNjEuNzgxMjUiLz4KPC9zdmc+Cg==" width="40" height="40" alt=""><span class="route-tab-copy"><strong data-en="From a brokerage app">من تطبيق الوسيط</strong><small data-en="Available to all brokerage apps in SuperQi">متاح لكل تطبيقات الوساطة داخل سوبر كي</small></span>
+      <span class="brand-pair"><img class="route-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSI5Ny43OSAwLjEgNjEuNzIgNjEuNzIiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i2LHYp9io2K0iPgogIDxwYXRoIGZpbGw9IiM3NTY5ZTYiIGQ9Ik0gMTI4LjY2Nzk2OSAzNS44Nzg5MDYgTCAxMTEuNDc2NTYyIDU0Ljk2MDkzOCBMIDEwNC42MzI4MTIgNTQuOTc2NTYyIEwgMTA0LjYyNSA0OC4xMjg5MDYgTCAxMTIuNjc5Njg4IDQwLjEyODkwNiBDIDEyMS44MTY0MDYgMzEuNTU0Njg4IDEzNi4xNTIzNDQgMzEuNjYwMTU2IDE0NS4wMDc4MTIgNDAuNDkyMTg4IEwgMTUyLjYzMjgxMiA0OC4wOTM3NSBMIDE1Mi42MTcxODggNTQuOTc2NTYyIEwgMTQ1Ljc1IDU0Ljk0NTMxMiBaIE0gMTI4LjY2Nzk2OSAzNS44Nzg5MDYiLz4KICA8cGF0aCBmaWxsPSIjNzU2OWU2IiBkPSJNIDE1Mi41OTM3NSA2Ljk2NDg0NCBMIDE1Mi42MTcxODggMTMuODc1IEwgMTQ0LjUgMjEuOTA2MjUgQyAxMzUuNzE4NzUgMzAuMDUwNzgxIDEyMi4xNzU3ODEgMzAuMjA3MDMxIDExMy4xNzU3ODEgMjIuMjUzOTA2IEwgMTA0LjY1MjM0NCAxMy44NzEwOTQgTCAxMDQuNjYwMTU2IDYuOTg4MjgxIEwgMTExLjUxNTYyNSA3IEwgMTI4LjYyNSAyNi4wNzQyMTkgTCAxNDUuNzQyMTg4IDcuMDIzNDM4IFogTSAxNTIuNTkzNzUgNi45NjQ4NDQiLz4KICA8cGF0aCBmaWxsPSIjNzU2OWU2IiBkPSJNIDEyOC43MjI2NTYgMTMuNzkyOTY5IEwgMTIxLjc4OTA2MiA2Ljk0NTMxMiBMIDEyOC41OTc2NTYgMC4xMjEwOTQgTCAxMzUuNDg0Mzc1IDcuMDAzOTA2IFogTSAxMjguNzIyNjU2IDEzLjc5Mjk2OSIvPgogIDxwYXRoIGZpbGw9IiM3NTY5ZTYiIGQ9Ik0gMTA0LjY4NzUgMzcuODI0MjE5IEwgOTcuODAwNzgxIDMwLjkyNTc4MSBMIDEwNC42MDkzNzUgMjQuMTI1IEwgMTExLjUwMzkwNiAzMSBaIE0gMTA0LjY4NzUgMzcuODI0MjE5Ii8+CiAgPHBhdGggZmlsbD0iIzc1NjllNiIgZD0iTSAxNTIuNjc1NzgxIDM3LjgxNjQwNiBMIDE0NS43ODEyNSAzMC45MjE4NzUgTCAxNTIuNTkzNzUgMjQuMTE3MTg4IEwgMTU5LjQ4ODI4MSAzMC45OTYwOTQgWiBNIDE1Mi42NzU3ODEgMzcuODE2NDA2Ii8+CiAgPHBhdGggZmlsbD0iIzc1NjllNiIgZD0iTSAxMjguNzIyNjU2IDYxLjc4MTI1IEwgMTIxLjc4MTI1IDU0LjkyOTY4OCBMIDEyOC41OTc2NTYgNDguMTEzMjgxIEwgMTM1LjQ4NDM3NSA1NC45OTIxODggWiBNIDEyOC43MjI2NTYgNjEuNzgxMjUiLz4KPC9zdmc+Cg==" width="40" height="40" alt=""><img class="qi-mark" src="data:image/png;base64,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" alt="" width="17" height="17"></span><span class="route-tab-copy"><strong data-en="Brokerage app / SuperQi">تطبيق الوسيط / سوبر كي</strong><small data-en="Available to all brokerage apps in SuperQi">متاح لكل تطبيقات الوساطة داخل سوبر كي</small></span>
     </button>
     <button type="button" role="tab" id="tab-portal" aria-controls="panel-portal" aria-selected="false" tabindex="-1" data-route="portal" data-route-brand="isx">
-      <img class="route-logo" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iTGF5ZXJfMiIgZGF0YS1uYW1lPSJMYXllciAyIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAuOTMgMTE5LjIyIj4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLmNscy0xIHsKICAgICAgICBmaWxsOiAjMTk1N2QxOwogICAgICB9CgogICAgICAuY2xzLTIgewogICAgICAgIGZpbGw6ICNmNDlkMTE7CiAgICAgIH0KCiAgICAgIC5jbHMtMyB7CiAgICAgICAgZmlsbDogI2ZlZmVmZTsKICAgICAgfQoKICAgICAgLmNscy00IHsKICAgICAgICBmaWxsOiAjM2M1N2E1OwogICAgICB9CiAgICA8L3N0eWxlPgogIDwvZGVmcz4KICA8ZyBpZD0iTGF5ZXJfMS0yIiBkYXRhLW5hbWU9IkxheWVyIDEiPgogICAgPGc+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTYwLjU4LDM1LjNjMS4yMy4xNi45MSwyLjEtLjA3LDIuNTlxLS4zOSwxLjUtMi43NSwwLTMuMDguNjItNS4zNSwzLjY1bC0yLjQ0LDEuMDJjLS4wOCwzLjQxLS41MSw2Ljk5LTEuMzksMTAuMjlxLTQuODIsMy4zNy0xMC4yOSw1Ljg0Yy0uMTguMTcuNDYsNC43Ny41Myw1LjA2LjAyLjA3LjkxLjgxLDEuMDUuODlxNC42NiwxLjA1LDguMzgsMy44NWMzLjE5LDEuNTEsNS42NCwzLjM5LDguMjcsNS42NC42LjUxLDQuNTMsMy45Myw0LjU5LDQuMjQuMDYuMzQuMDQuNjUtLjE2Ljk1LjQ0LDEuMDYuNzksMy43My0uNDEsNC4xOGwuMDgsMzUuNzItMjMuNTItMjMuMjRMNC4xMyw2My4zOWwtNC4xMy00LjAzLDUuMjItNS4wOCw5LjA2LTguNjYsOC4xMS03LjczLDIuMTItMi4yNEw2MC41OCwzNS4zWiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik04Ny43Miw4My4yNGMtNC42Ni4xNC05LjQ0LjE0LTE0LjEzLS4wMS0uMDgsMC0uMTctLjEzLS4yNS0uM3EtLjczLS45LjYxLTEuNzJsMi42NC00LjY1YzEuNDktLjk0LDMuMTMuMDQsNC40Ni45cTEuNzYtLjAzLjA0LTEuNjQtMi43My0xLjgzLTEuMzItMy42Mi0yLjg1LjM2LTEuMjEtNC4zOGMtLjYyLTIuMjQtMS45NS0zLjc2LTQuMjItNC4zNHEtMS40MS0xLjQ5LTMuMzYtMi4yNmwtLjc1LTIuNGMtMy44NS0yLjUxLTIuNzktNy4xLjMxLTkuODFxLTEuMzctMi0uMTItMy4xLTEuNzYuMDItMy4wNS0uOTdsLTMuMjUtNi4yN2MtMS4xLjc4LTEuNzUuNzEtMi4zMS0uNTMtLjUxLjI3LS44Ny4yNi0xLjMtLjI1bC4wNy0yLjU5LS4wNS0zNS4zLDkuNDMsOS4yMiwyOS4wMywyOC42NiwyMS45NCwyMS43LTYuODQsNi42MS05LjgsOS40Mi03Ljk0LDcuNjVoLTguNjNaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTczLjM0LDgyLjkzbDE0LjM4LjMxYy0uMTYuMTUtLjQuMjktLjguMjlsLTI2LjM4LS4wM2MwLTEuMzctLjIyLTIuODMuNDEtNC4xOHExLjI4LS4wOCwyLjUsMS4zM2wxLjYyLjgsNy42Ni43MUw3My4zNCw4Mi45M1oiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0zIiBkPSJNNjAuNTEsMzcuODljLjM4LS4yMS45Mi0uNDgsMS4zNS0uNDguNDcuMDEuNzUuNTcsMS4wOCwxLjMuMTctLjM5LDEuMzgtMS4zNSwxLjYzLS44M2wxLjk5LDQuMDdjLjQuODMuNzUsMS4xNSwxLjEsMi4wOC41NywxLjUzLDQuMDUuODEsNC4yNiwxLjU5LjE3LjYyLTEuMDcuODMtMS40MywxLjI5cy44NywxLjIzLjgzLDIuMDRjLS4wMy40MS0uMzkuOTgtLjc5LDEuMTYtMS43NS43NS0yLjcxLDYuMTQtMS40Myw2Ljc1LDEuNS43MSwyLjQyLDIuMTQsMi40LDMuOTYsMS4yLjMxLDIuMTUuNzcsMi44OCwxLjcuOTIsMS4xNywyLjc4LS4xMyw0Ljc3LDQuNi41NiwxLjMxLS41LDMuMDEtLjYyLDQuMjguMzguMjUsMS4wOC4wNywxLjM5LDAsLjM5LS4xMS43My40My41OC45Ni0uMDguMy0uMjEuNzEtLjgyLDEuMjEsMS41MiwxLjE3LDIuODIsMi4zNSwzLjUsNC4xOGwtMi4zNS41M2MtLjgyLS43LTIuNzMtMS43OC0zLjc0LTEuMmwtMi40MSw0LjRjLS4zMy41OC0xLjA2LjgxLTEuMzQsMS40NS0xLjQ4LS4wMy0yLjg5LS4wOC00LjYxLS40NHMtNC4yNy45OS03Ljc4LTMuMTdjLTEuMzgtMS42NC04LTcuNDQtOS40OS04LjItMi4zMi0xLjE4LTQuMjctMi4yNC02LjM0LTMuOTVsLTUuNjItMS44OC0xLjY2LTEuMzdjLjc0LTEuNzItLjU3LTMuNTItLjM4LTUuNjZsOC43NC00LjVjMS4yMi0uNjIsMi4zNy0xLjQ5LDIuMjQtMy4wNS0uMTUtMS43LjMyLTIuOS43My00LjYzLjI1LTEuMDQtLjY3LTMuMi4zOC00LjEyLDEuMDYtLjU1LDIuNTUtLjY4LDMuMzQtMS45MS42My0uOTgsMS42OS0xLjU5LDIuNjEtMi4yNkM1OC4xNywzNS44Niw1OS4yNCwzOC42MSw2MC41MSwzNy44OVoiLz4KICAgIDwvZz4KICA8L2c+Cjwvc3ZnPg==" width="40" height="40" alt=""><span class="route-tab-copy"><strong data-en="From the Investor Portal">من بوابة المستثمر</strong><small data-en="The investor chooses a broker at the final step">اختيار الوسيط في الخطوة الأخيرة</small></span>
+      <img class="route-logo" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iTGF5ZXJfMiIgZGF0YS1uYW1lPSJMYXllciAyIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAuOTMgMTE5LjIyIj4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLmNscy0xIHsKICAgICAgICBmaWxsOiAjMTk1N2QxOwogICAgICB9CgogICAgICAuY2xzLTIgewogICAgICAgIGZpbGw6ICNmNDlkMTE7CiAgICAgIH0KCiAgICAgIC5jbHMtMyB7CiAgICAgICAgZmlsbDogI2ZlZmVmZTsKICAgICAgfQoKICAgICAgLmNscy00IHsKICAgICAgICBmaWxsOiAjM2M1N2E1OwogICAgICB9CiAgICA8L3N0eWxlPgogIDwvZGVmcz4KICA8ZyBpZD0iTGF5ZXJfMS0yIiBkYXRhLW5hbWU9IkxheWVyIDEiPgogICAgPGc+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTYwLjU4LDM1LjNjMS4yMy4xNi45MSwyLjEtLjA3LDIuNTlxLS4zOSwxLjUtMi43NSwwLTMuMDguNjItNS4zNSwzLjY1bC0yLjQ0LDEuMDJjLS4wOCwzLjQxLS41MSw2Ljk5LTEuMzksMTAuMjlxLTQuODIsMy4zNy0xMC4yOSw1Ljg0Yy0uMTguMTcuNDYsNC43Ny41Myw1LjA2LjAyLjA3LjkxLjgxLDEuMDUuODlxNC42NiwxLjA1LDguMzgsMy44NWMzLjE5LDEuNTEsNS42NCwzLjM5LDguMjcsNS42NC42LjUxLDQuNTMsMy45Myw0LjU5LDQuMjQuMDYuMzQuMDQuNjUtLjE2Ljk1LjQ0LDEuMDYuNzksMy43My0uNDEsNC4xOGwuMDgsMzUuNzItMjMuNTItMjMuMjRMNC4xMyw2My4zOWwtNC4xMy00LjAzLDUuMjItNS4wOCw5LjA2LTguNjYsOC4xMS03LjczLDIuMTItMi4yNEw2MC41OCwzNS4zWiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik04Ny43Miw4My4yNGMtNC42Ni4xNC05LjQ0LjE0LTE0LjEzLS4wMS0uMDgsMC0uMTctLjEzLS4yNS0uM3EtLjczLS45LjYxLTEuNzJsMi42NC00LjY1YzEuNDktLjk0LDMuMTMuMDQsNC40Ni45cTEuNzYtLjAzLjA0LTEuNjQtMi43My0xLjgzLTEuMzItMy42Mi0yLjg1LjM2LTEuMjEtNC4zOGMtLjYyLTIuMjQtMS45NS0zLjc2LTQuMjItNC4zNHEtMS40MS0xLjQ5LTMuMzYtMi4yNmwtLjc1LTIuNGMtMy44NS0yLjUxLTIuNzktNy4xLjMxLTkuODFxLTEuMzctMi0uMTItMy4xLTEuNzYuMDItMy4wNS0uOTdsLTMuMjUtNi4yN2MtMS4xLjc4LTEuNzUuNzEtMi4zMS0uNTMtLjUxLjI3LS44Ny4yNi0xLjMtLjI1bC4wNy0yLjU5LS4wNS0zNS4zLDkuNDMsOS4yMiwyOS4wMywyOC42NiwyMS45NCwyMS43LTYuODQsNi42MS05LjgsOS40Mi03Ljk0LDcuNjVoLTguNjNaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTczLjM0LDgyLjkzbDE0LjM4LjMxYy0uMTYuMTUtLjQuMjktLjguMjlsLTI2LjM4LS4wM2MwLTEuMzctLjIyLTIuODMuNDEtNC4xOHExLjI4LS4wOCwyLjUsMS4zM2wxLjYyLjgsNy42Ni43MUw3My4zNCw4Mi45M1oiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0zIiBkPSJNNjAuNTEsMzcuODljLjM4LS4yMS45Mi0uNDgsMS4zNS0uNDguNDcuMDEuNzUuNTcsMS4wOCwxLjMuMTctLjM5LDEuMzgtMS4zNSwxLjYzLS44M2wxLjk5LDQuMDdjLjQuODMuNzUsMS4xNSwxLjEsMi4wOC41NywxLjUzLDQuMDUuODEsNC4yNiwxLjU5LjE3LjYyLTEuMDcuODMtMS40MywxLjI5cy44NywxLjIzLjgzLDIuMDRjLS4wMy40MS0uMzkuOTgtLjc5LDEuMTYtMS43NS43NS0yLjcxLDYuMTQtMS40Myw2Ljc1LDEuNS43MSwyLjQyLDIuMTQsMi40LDMuOTYsMS4yLjMxLDIuMTUuNzcsMi44OCwxLjcuOTIsMS4xNywyLjc4LS4xMyw0Ljc3LDQuNi41NiwxLjMxLS41LDMuMDEtLjYyLDQuMjguMzguMjUsMS4wOC4wNywxLjM5LDAsLjM5LS4xMS43My40My41OC45Ni0uMDguMy0uMjEuNzEtLjgyLDEuMjEsMS41MiwxLjE3LDIuODIsMi4zNSwzLjUsNC4xOGwtMi4zNS41M2MtLjgyLS43LTIuNzMtMS43OC0zLjc0LTEuMmwtMi40MSw0LjRjLS4zMy41OC0xLjA2LjgxLTEuMzQsMS40NS0xLjQ4LS4wMy0yLjg5LS4wOC00LjYxLS40NHMtNC4yNy45OS03Ljc4LTMuMTdjLTEuMzgtMS42NC04LTcuNDQtOS40OS04LjItMi4zMi0xLjE4LTQuMjctMi4yNC02LjM0LTMuOTVsLTUuNjItMS44OC0xLjY2LTEuMzdjLjc0LTEuNzItLjU3LTMuNTItLjM4LTUuNjZsOC43NC00LjVjMS4yMi0uNjIsMi4zNy0xLjQ5LDIuMjQtMy4wNS0uMTUtMS43LjMyLTIuOS43My00LjYzLjI1LTEuMDQtLjY3LTMuMi4zOC00LjEyLDEuMDYtLjU1LDIuNTUtLjY4LDMuMzQtMS45MS42My0uOTgsMS42OS0xLjU5LDIuNjEtMi4yNkM1OC4xNywzNS44Niw1OS4yNCwzOC42MSw2MC41MSwzNy44OVoiLz4KICAgIDwvZz4KICA8L2c+Cjwvc3ZnPg==" width="40" height="40" alt=""><span class="route-tab-copy"><strong data-en="Investor Portal">بوابة المستثمر</strong></span>
     </button>
   </div>
   <div class="route-panel" role="tabpanel" id="panel-broker" data-route-brand="rabih" aria-labelledby="tab-broker" tabindex="0">
@@ -335,36 +341,38 @@ html[dir="ltr"] .hero::before {left:auto;right:-130px}
 </section>
 <section id="services" aria-labelledby="services-title">
   <header class="section-title">
-    <h2 id="services-title" data-en="Investor Portal services">خدمات بوابة المستثمر</h2>
+    <h2 data-en="Investor Portal services" id="services-title">خدمات بوابة المستثمر</h2>
     <p data-en="Under the proposal, the Investor Portal would replace the Iraq Stock Exchange app and provide access to current and future investor services.">في التصوّر المقترح، تحل بوابة المستثمر محل تطبيق سوق العراق للأوراق المالية، وتصبح نقطة الوصول إلى خدمات المستثمر الحالية والمستقبلية.</p>
   </header>
-  <details class="service-group" open>
-    <summary><span data-en="Core portal services">الخدمات الأساسية للبوابة</span></summary>
-    <ul class="service-list">
-      <li><strong data-en="Account opening and registration">فتح الحساب والتسجيل</strong><span data-en="The investor submits the details needed to open and register an account.">يقدّم المستثمر بياناته لإكمال إجراءات فتح الحساب والتسجيل.</span></li>
-      <li><strong data-en="Application tracking">تتبّع الطلب</strong><span data-en="The investor can track the application and see when the registration number (REG) and trading number are issued.">يتابع المستثمر حالة طلبه وإصدار رقم التسجيل (REG) ورقم التداول.</span></li>
-      <li><strong data-en="Investor Account">حساب المستثمر</strong><span data-en="The account shows both numbers and the linked broker. It is expected to support most exchange transactions over time.">يعرض الرقمين وشركة الوساطة المرتبطة بالحساب. ومن المخطط توسيعه ليشمل معظم معاملات السوق.</span></li>
-      <li><strong data-en="Listed companies and share prices">الشركات المدرجة والأسعار</strong><span data-en="Investors can browse listed companies and see their share prices.">يتصفّح المستثمر الشركات المدرجة ويطّلع على أسعار أسهمها.</span></li>
-      <li><strong data-en="News and disclosures">الأخبار والإفصاحات</strong><span data-en="Investors can follow market news and read published disclosures.">يتابع أخبار السوق والإفصاحات المنشورة.</span></li>
-      <li><strong data-en="Trading through brokerage apps">التداول عبر تطبيقات الوسطاء</strong><span data-en="The portal makes it easier to reach brokerage apps in SuperQi, such as Rabih.">تُسهّل البوابة الوصول إلى تطبيقات الوساطة داخل سوبر كي، مثل رابح.</span></li>
-    </ul>
-  </details>
-  <details class="service-group">
-    <summary><span data-en="Future account management services">خدمات مستقبلية لإدارة الحساب</span></summary>
-    <ul class="service-list">
-      <li><strong data-en="Linking multiple brokers">الارتباط بأكثر من وسيط</strong><span data-en="Investors can open accounts with several brokers and link an additional broker to their Investor Account in the portal.">يستطيع المستثمر فتح حسابات لدى عدة شركات وساطة وربط وسيط إضافي بحساب المستثمر في البوابة.</span></li>
-      <li><strong data-en="KYC renewal">تجديد بيانات التحقق (KYC)</strong><span data-en="Investors must renew their KYC information when their trading exceeds the limits recorded in their original KYC assessment.">يُطلب التجديد عندما يتجاوز تداول المستثمر الحدود المحدّدة في بيانات التحقق الأصلية.</span></li>
-      <li><strong data-en="Transferring to another broker">نقل الحساب إلى وسيط آخر</strong><span data-en="A new account number is issued when an account is transferred to another brokerage.">عند نقل الحساب إلى شركة وساطة أخرى، يصدر رقم حساب جديد.</span></li>
-    </ul>
-  </details>
-  <details class="service-group">
-    <summary><span data-en="Investment services proposed for a later phase">خدمات استثمارية مقترحة لمرحلة لاحقة</span></summary>
-    <ul class="service-list">
-      <li><strong data-en="Investment portfolio">المحفظة الاستثمارية</strong><span data-en="Investors can view all their holdings together, including their value and any profit or loss.">يجمع المستثمر أسهمه في عرض واحد يبيّن قيمتها والربح أو الخسارة.</span></li>
-      <li><strong data-en="Initial public offerings (IPOs)">الاكتتابات الأولية</strong><span data-en="Investors can subscribe to new share offerings and see how many shares they were allocated.">يكتتب المستثمر في إصدارات الأسهم الجديدة ويتابع عدد الأسهم التي خُصِّصت له.</span></li>
-      <li><strong data-en="Dividends">توزيعات الأرباح</strong><span data-en="Investors can see declared dividends, their share and the payment date.">يطلع المستثمر على الأرباح المعلنة وحصته منها وموعد دفعها.</span></li>
-    </ul>
-  </details>
+  <div class="svc-catalog">
+    <article class="svc-phase svc-phase-core" aria-labelledby="svc-core-heading">
+      <header class="svc-phase-head"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5m-18 4 9 5 9-5"/></svg><h3 data-en="Core portal services" id="svc-core-heading">الخدمات الأساسية للبوابة</h3></header>
+      <ul class="svc-list">
+        <li><strong data-en="Account opening and registration">فتح الحساب والتسجيل</strong><span data-en="The investor submits the details needed to open and register an account.">يقدّم المستثمر بياناته لإكمال إجراءات فتح الحساب والتسجيل.</span></li>
+        <li><strong data-en="Application tracking">تتبّع الطلب</strong><span data-en="The investor can track the application and see when the registration number (REG) and trading number are issued.">يتابع المستثمر حالة طلبه وإصدار رقم التسجيل (REG) ورقم التداول.</span></li>
+        <li><strong data-en="Investor Account">حساب المستثمر</strong><span data-en="The account shows both numbers and the linked broker. It is expected to support most exchange transactions over time.">يعرض الرقمين وشركة الوساطة المرتبطة بالحساب. ومن المخطط توسيعه ليشمل معظم معاملات السوق.</span></li>
+        <li><strong data-en="Listed companies and share prices">الشركات المدرجة والأسعار</strong><span data-en="Investors can browse listed companies and see their share prices.">يتصفّح المستثمر الشركات المدرجة ويطّلع على أسعار أسهمها.</span></li>
+        <li><strong data-en="News and disclosures">الأخبار والإفصاحات</strong><span data-en="Investors can follow market news and read published disclosures.">يتابع أخبار السوق والإفصاحات المنشورة.</span></li>
+        <li><strong data-en="Trading through brokerage apps">التداول عبر تطبيقات الوسطاء</strong><span data-en="The portal makes it easier to reach brokerage apps in SuperQi, such as Rabih.">تُسهّل البوابة الوصول إلى تطبيقات الوساطة داخل سوبر كي، مثل رابح.</span></li>
+      </ul>
+    </article>
+    <article class="svc-phase svc-phase-future" aria-labelledby="svc-future-heading">
+      <header class="svc-phase-head"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="15" rx="2"/><path d="M7 3v6m10-6v6M3 12h18m-10 4h5"/></svg><h3 data-en="Future account management services" id="svc-future-heading">خدمات مستقبلية لإدارة الحساب</h3></header>
+      <ul class="svc-list">
+        <li><strong data-en="Linking multiple brokers">الارتباط بأكثر من وسيط</strong><span data-en="Investors can open accounts with several brokers and link an additional broker to their Investor Account in the portal.">يستطيع المستثمر فتح حسابات لدى عدة شركات وساطة وربط وسيط إضافي بحساب المستثمر في البوابة.</span></li>
+        <li><strong data-en="KYC renewal">تجديد بيانات التحقق (KYC)</strong><span data-en="Investors must renew their KYC information when their trading exceeds the limits recorded in their original KYC assessment.">يُطلب التجديد عندما يتجاوز تداول المستثمر الحدود المحدّدة في بيانات التحقق الأصلية.</span></li>
+        <li><strong data-en="Transferring to another broker">نقل الحساب إلى وسيط آخر</strong><span data-en="A new account number is issued when an account is transferred to another brokerage.">عند نقل الحساب إلى شركة وساطة أخرى، يصدر رقم حساب جديد.</span></li>
+      </ul>
+    </article>
+    <article class="svc-phase svc-phase-proposed" aria-labelledby="svc-proposed-heading">
+      <header class="svc-phase-head"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V7m0 12h15M8 14l4-4 3 3 5-6"/><path d="M16 7h4v4"/></svg><h3 data-en="Investment services proposed for a later phase" id="svc-proposed-heading">خدمات استثمارية مقترحة لمرحلة لاحقة</h3></header>
+      <ul class="svc-list">
+        <li><strong data-en="Investment portfolio">المحفظة الاستثمارية</strong><span data-en="Investors can view all their holdings together, including their value and any profit or loss.">يجمع المستثمر أسهمه في عرض واحد يبيّن قيمتها والربح أو الخسارة.</span></li>
+        <li><strong data-en="Initial public offerings (IPOs)">الاكتتابات الأولية</strong><span data-en="Investors can subscribe to new share offerings and see how many shares they were allocated.">يكتتب المستثمر في إصدارات الأسهم الجديدة ويتابع عدد الأسهم التي خُصِّصت له.</span></li>
+        <li><strong data-en="Dividends">توزيعات الأرباح</strong><span data-en="Investors can see declared dividends, their share and the payment date.">يطلع المستثمر على الأرباح المعلنة وحصته منها وموعد دفعها.</span></li>
+      </ul>
+    </article>
+  </div>
 </section>
 
 </main>
@@ -383,7 +391,7 @@ const logoItems = [...document.querySelectorAll('img[data-en-alt]')].map(element
 }));
 const languageKey = 'isx-investor-guide-language';
 const toolbar = document.querySelector('.top');
-const readingBlocks = document.querySelectorAll('main h1, main h2, main h3, main h4, main figcaption, main p, main summary, .service-list li, .route-tabs button');
+const readingBlocks = document.querySelectorAll('main h1, main h2, main h3, main h4, main figcaption, main p, main summary, .svc-list li, .route-tabs button');
 function toolbarBottom() {
   return Math.max(0, toolbar.getBoundingClientRect().bottom);
 }
