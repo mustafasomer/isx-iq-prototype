@@ -633,7 +633,16 @@ function drawFlowArrows() {
   if (broker.visible) onward(broker,known);
   if (portal.visible) {
     draw([[portal.cx,portal.bottom],[choice.cx,choice.y-1]]);
-    onward(choice,review);
+    if (mobile) {
+      onward(choice,review);
+    } else {
+      const integrated = node('.flow-options > div:first-child');
+      const external = node('.flow-options > div:last-child');
+      const fork = (choice.end+review.x)/2;
+      draw([[choice.end,choice.cy],[fork,choice.cy]],false,false);
+      draw([[fork,Math.min(choice.cy,integrated.cy)],[fork,Math.max(choice.cy,external.cy)]],false,false);
+      for (const option of [integrated,external]) draw([[fork,option.cy],[review.x-1,option.cy]]);
+    }
     draw([[review.cx,review.bottom],[review.cx,retry.y-1]],true);
     if (mobile) {
       const startRail = Math.min(choice.x,retry.x)-10;
@@ -649,7 +658,8 @@ function drawFlowArrows() {
     onward(known,result);
   } else {
     const join = (review.end+result.x)/2;
-    draw([[known.end,known.cy],[join,known.cy],[join,review.cy],[review.end,review.cy]],false,false);
+    for (const route of [known,review]) draw([[route.end,route.cy],[join,route.cy]],false,false);
+    draw([[join,Math.min(result.cy,known.cy,review.cy)],[join,Math.max(result.cy,known.cy,review.cy)]],false,false);
     draw([[join,result.cy],[result.x-1,result.cy]]);
   }
   flowPaths.setAttribute('transform',rtl ? 'translate('+board.width+' 0) scale(-1 1)' : '');
