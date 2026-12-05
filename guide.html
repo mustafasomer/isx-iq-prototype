@@ -276,6 +276,13 @@ html[dir="ltr"] .head-actions .pdf-link bdi {border-right:0;border-left:1px soli
 .wallet-card-heading svg {width:22px;height:22px;flex:none;color:#ece6ff}
 .route-panel .wallet-card h3 {margin:0;font-size:17px;line-height:1.55;color:#fff}
 .wallet-card p {color:#f3efff;line-height:1.8}
+.wallet-features {margin:8px 0 0;padding-inline-start:20px;color:#fff;font-size:15px;line-height:1.75}
+.wallet-features li+li {margin-block-start:3px}
+.wallet-features li::marker {color:#c5bafb}
+.wallet-terms {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin:14px 0 0;padding-top:12px;border-top:1px solid #ffffff45}
+.wallet-terms dt {color:#e8e1ff;font-size:13px}
+.wallet-terms dd {margin:3px 0 0;color:white;font-size:15px;line-height:1.55}
+.wallet-terms dd bdi {font-weight:700;font-variant-numeric:tabular-nums}
 .wallet-step:focus-visible {outline:3px solid #7569e6;outline-offset:3px;border-radius:14px}
 .wallet-link {justify-self:start;align-self:start;margin-top:4px;color:#503e9f;font-size:14px;line-height:1.6;text-underline-offset:3px}
 @media(max-width:450px) {
@@ -310,7 +317,7 @@ html[dir="ltr"] .head-actions .pdf-link bdi {border-right:0;border-left:1px soli
   <button type="button" data-lang="ar" lang="ar" dir="rtl" aria-pressed="true">العربية</button>
   <button type="button" data-lang="en" lang="en" dir="ltr" aria-pressed="false">English</button>
 </div>
-<div class="head-actions"><a class="pdf-link" href="Investor%20Portal%20one-pager%20%28A3%20landscape%29.pdf?v=6a2f7ffbe731" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.75H6A1.75 1.75 0 0 0 4.25 4.5v15A1.75 1.75 0 0 0 6 21.25h12a1.75 1.75 0 0 0 1.75-1.75V9Z"/><path d="M13.5 3v6h6M8.5 13h7m-7 3.5h5"/></svg><span data-en="Open original">فتح المستند الأصلي</span><bdi dir="ltr">PDF</bdi></a><a class="text-link" href="./index.html" data-en="Back to prototype">العودة إلى النموذج</a></div></div></header>
+<div class="head-actions"><a class="pdf-link" href="Investor%20Portal%20one-pager%20%28A3%20landscape%29.pdf?v=6f30d94f1fd0" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.75H6A1.75 1.75 0 0 0 4.25 4.5v15A1.75 1.75 0 0 0 6 21.25h12a1.75 1.75 0 0 0 1.75-1.75V9Z"/><path d="M13.5 3v6h6M8.5 13h7m-7 3.5h5"/></svg><span data-en="Open original">فتح المستند الأصلي</span><bdi dir="ltr">PDF</bdi></a><a class="text-link" href="./index.html" data-en="Back to prototype">العودة إلى النموذج</a></div></div></header>
 <main class="shell">
 <section class="hero" id="overview" aria-labelledby="guide-title">
   <div class="hero-copy">
@@ -422,9 +429,17 @@ html[dir="ltr"] .head-actions .pdf-link bdi {border-right:0;border-left:1px soli
       <li id="rabih-wallet" class="wallet-step" tabindex="-1" aria-labelledby="rabih-wallet-title">
         <div class="wallet-card">
           <div class="wallet-card-heading"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M20 8H5a2 2 0 0 1 0-4h12v4M4 7.75V18a2 2 0 0 0 2 2h14V8"/><path d="M20 11h-4a2.5 2.5 0 0 0 0 5h4"/><circle cx="16" cy="13.5" r=".7" fill="currentColor" stroke="none"/></svg>
-            <h3 id="rabih-wallet-title" data-en="Direct top-ups in Rabih">تعبئة محفظة التداول مباشرةً في رابح</h3>
+            <h3 id="rabih-wallet-title" data-en="Trading and wallet top-ups in Rabih">التداول وتعبئة المحفظة داخل رابح</h3>
           </div>
-          <p data-en="Investors can top up their trading wallet directly in Rabih using their SuperQi wallet and account. Trading apps outside SuperQi do not offer this direct top-up option.">يستطيع المستثمر تعبئة محفظة التداول من داخل رابح باستخدام محفظته وحسابه في سوبر كي. ولا تتوفر طريقة التعبئة المباشرة هذه في تطبيقات التداول خارج سوبر كي.</p>
+          <p data-en="When the investor confirms their choice, Rabih (Tadafuq Brokerage) automatically registers them and accepts their application. Once the depository issues the registration and trading numbers, the investor can trade in Rabih within SuperQi.">عندما يؤكّد المستثمر اختيار رابح (شركة التدفق)، يسجّله رابح ويقبل طلبه تلقائياً. وبعد أن يُصدر مركز الإيداع رقمي التسجيل والتداول، يستطيع المستثمر التداول في رابح داخل سوبر كي.</p>
+          <ul class="wallet-features">
+            <li data-en="Top up the trading wallet directly in Rabih using a SuperQi wallet or account. This top-up option is specific to apps within SuperQi.">تعبئة محفظة التداول من داخل رابح باستخدام محفظة سوبر كي أو حساب سوبر كي. تتوفر طريقة التعبئة المباشرة هذه داخل سوبر كي فقط.</li>
+            <li data-en="Receive investment earnings through SuperQi.">استلام الأرباح عبر سوبر كي.</li>
+          </ul>
+          <dl class="wallet-terms">
+            <div><dt data-en="Trading commission">عمولة التداول</dt><dd><bdi dir="ltr">0.6%</bdi> <span data-en="of the trade value">من قيمة الصفقة</span> <bdi dir="ltr">(0.006)</bdi></dd></div>
+            <div><dt data-en="Minimum investment">الحد الأدنى للاستثمار</dt><dd><bdi dir="ltr">10,000</bdi> <span data-en="IQD">دينار عراقي</span></dd></div>
+          </dl>
         </div>
       </li>
     </ol>
@@ -434,12 +449,12 @@ html[dir="ltr"] .head-actions .pdf-link bdi {border-right:0;border-left:1px soli
       <li><h3 data-en="Open the portal from SuperQi">يفتح المستثمر البوابة من سوبر كي</h3><p data-en="The investor opens the Investor Portal in SuperQi, completes identity verification (KYC) and signs the application.">يفتح المستثمر البوابة داخل سوبر كي، ويُكمل التحقق من الهوية (KYC) ويوقّع الطلب.</p></li>
       <li><h3 data-en="Choose a broker before submitting">يختار شركة الوساطة قبل إرسال الطلب</h3><p data-en="From the portal home, the investor chooses a broker in SuperQi, such as Rabih, or a broker outside SuperQi. Confirming the choice sends the signed application to that broker.">من رئيسية البوابة يختار المستثمر وسيطاً داخل سوبر كي، مثل رابح، أو وسيطاً خارج سوبر كي. عند تأكيد الاختيار، تُرسل البوابة الطلب الموقّع إلى الشركة التي اختارها.</p></li>
     </ol>
-    <p class="terms-note"><strong data-en="Before choosing a broker,">قبل تأكيد الاختيار</strong> <span data-en="investors can compare each firm’s commission and minimum investment.">تظهر عمولة كل شركة والحد الأدنى للاستثمار لديها.</span></p>
+    <p class="terms-note"><strong data-en="Before choosing a broker,">قبل تأكيد الاختيار</strong> <span data-en="investors can compare each firm’s commission and minimum investment.">تظهر عمولة كل شركة والحد الأدنى للاستثمار لديها.</span> <a class="wallet-link" href="#rabih-wallet" data-en="See Rabih’s trading terms">اطّلع على شروط التداول في رابح</a></p>
     <div class="branches">
       <article>
         <h3 data-en="If the investor chooses a broker in SuperQi">إذا اختار وسيطاً داخل سوبر كي</h3>
         <ul class="branch-steps">
-          <li data-en="Rabih accepts the application automatically and sends it to the depository. Another brokerage app integrated with SuperQi in the same way follows the same process.">يقبل رابح الطلب تلقائياً ويرسله إلى مركز الإيداع. وتتبع تطبيقات الوساطة المربوطة بسوبر كي بالطريقة نفسها هذه الخطوات.</li>
+          <li data-en="When the investor confirms their choice, Rabih automatically registers them, accepts the application and sends it to the depository. Other brokerage apps with the same SuperQi integration follow this route.">عند تأكيد الاختيار، يسجّل رابح المستثمر ويقبل طلبه تلقائياً ثم يُرسله إلى مركز الإيداع. وتتبع تطبيقات الوساطة المربوطة بسوبر كي بالطريقة نفسها هذا المسار.</li>
           <li data-en="The depository issues the registration number (REG) and the trading number. Both appear automatically in the brokerage app. In the Rabih example, the account is then activated for trading.">يصدر مركز الإيداع رقم التسجيل (REG) ورقم التداول، ويظهر الرقمان تلقائياً في تطبيق الوسيط. وفي مثال رابح، يُفعَّل حساب المستثمر عندها للتداول.</li>
         </ul>
       </article>
@@ -470,7 +485,7 @@ html[dir="ltr"] .head-actions .pdf-link bdi {border-right:0;border-left:1px soli
         <tr role="row">
           <th role="rowheader" scope="row" data-en="Rabih (Tadafuq Brokerage)">رابح (شركة التدفق)</th>
           <td role="cell"><span class="method" data-en="Fully automated">ربط تلقائي كامل</span></td>
-          <td role="cell" data-en="Rabih accepts the application automatically. When the depository issues the registration number (REG) and the trading number, both appear directly in Rabih.">يقبل رابح الطلب تلقائياً. وعندما يصدر مركز الإيداع رقم التسجيل (REG) ورقم التداول، يظهر الرقمان مباشرةً في رابح.</td>
+          <td role="cell" data-en="Once the investor confirms their choice, Rabih automatically registers them and accepts the application. The registration number (REG) and trading number appear in Rabih when the depository issues them.">بمجرد أن يؤكّد المستثمر اختياره، يسجّله رابح ويقبل طلبه تلقائياً. ويظهر رقم التسجيل (REG) ورقم التداول في رابح بعد إصدارهما من مركز الإيداع.</td>
         </tr>
         <tr role="row">
           <th role="rowheader" scope="row" data-en="Another brokerage app in SuperQi">تطبيق وساطة آخر داخل سوبر كي</th>
@@ -516,7 +531,7 @@ html[dir="ltr"] .head-actions .pdf-link bdi {border-right:0;border-left:1px soli
         <li><strong data-en="Investor Account">حساب المستثمر</strong><span data-en="The account shows both numbers and the linked broker. It is expected to support most exchange transactions over time.">يعرض الرقمين وشركة الوساطة المرتبطة بالحساب. ومن المخطط توسيعه ليشمل معظم معاملات السوق.</span></li>
         <li><strong data-en="Listed companies and share prices">الشركات المدرجة والأسعار</strong><span data-en="Investors can browse listed companies and see their share prices.">يتصفّح المستثمر الشركات المدرجة ويطّلع على أسعار أسهمها.</span></li>
         <li><strong data-en="News and disclosures">الأخبار والإفصاحات</strong><span data-en="Investors can follow market news and read published disclosures.">يتابع أخبار السوق والإفصاحات المنشورة.</span></li>
-        <li><strong data-en="Trading through brokerage apps">التداول عبر تطبيقات الوسطاء</strong><span data-en="The portal makes it easier to reach brokerage apps in SuperQi, such as Rabih.">تُسهّل البوابة الوصول إلى تطبيقات الوساطة داخل سوبر كي، مثل رابح.</span><a class="wallet-link" href="#rabih-wallet" data-en="Direct trading wallet top-ups in Rabih">تعبئة محفظة التداول في رابح</a></li>
+        <li><strong data-en="Trading through brokerage apps">التداول عبر تطبيقات الوسطاء</strong><span data-en="The portal makes it easier to reach brokerage apps in SuperQi, such as Rabih.">تُسهّل البوابة الوصول إلى تطبيقات الوساطة داخل سوبر كي، مثل رابح.</span><a class="wallet-link" href="#rabih-wallet" data-en="Rabih’s wallet and trading terms">محفظة رابح وشروط التداول</a></li>
       </ul>
     </article>
     <article class="svc-phase svc-phase-future" aria-labelledby="svc-future-heading">
@@ -709,11 +724,13 @@ for (const choice of mapChoices) {
 }
 const walletStep = document.getElementById('rabih-wallet');
 const brokerTab = document.getElementById('tab-broker');
-document.querySelector('.wallet-link').addEventListener('click', event => {
-  if (event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
-    showRoute(brokerTab, false);
-  }
-});
+for (const link of document.querySelectorAll('a[href="#rabih-wallet"]')) {
+  link.addEventListener('click', event => {
+    if (event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      showRoute(brokerTab, false);
+    }
+  });
+}
 window.addEventListener('hashchange', () => {
   const mapTab = linkedMapTab();
   if (mapTab && mapTab.getAttribute('aria-selected') !== 'true') {
