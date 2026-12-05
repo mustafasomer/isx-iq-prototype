@@ -74,7 +74,7 @@ html[lang="ar"] .hero h1 {line-height:1.45}
   .hero-links a {padding:9px 10px;font-size:13px}
 }
 
-:is(section[id],.wallet-step){scroll-margin-top:16px}.section-title{margin:0 0 17px}.section-title h2{font-size:clamp(24px,3vw,30px);letter-spacing:-.025em;line-height:1.55}.section-title p{color:var(--sub);font-size:15px;line-height:1.85;margin-top:4px}
+:is(section[id],.wallet-step,#map-broker,#map-portal){scroll-margin-top:16px}.section-title{margin:0 0 17px}.section-title h2{font-size:clamp(24px,3vw,30px);letter-spacing:-.025em;line-height:1.55}.section-title p{color:var(--sub);font-size:15px;line-height:1.85;margin-top:4px}
 #routes,#services{padding-top:30px}.route-tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}.route-tabs button{cursor:pointer;color:var(--text);border:1px solid #d3dfed;border-radius:12px;background:#fff;padding:12px 16px;text-align:start;display:grid;gap:2px}
 .route-tabs button strong{font-size:16px;line-height:1.6;font-weight:650}.route-tabs button small{font-size:13px;line-height:1.7;color:var(--sub)}.route-tabs button[aria-selected=true]{border-color:#477bc5;background:#ecf3ff;box-shadow:inset 0 0 0 1px #477bc5}.route-tabs button[aria-selected=true] strong{color:#174982}
 .route-panel{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}.route-panel[hidden]{display:none}
@@ -119,30 +119,28 @@ html[lang="ar"] .hero h1 {line-height:1.45}
 .flow-review {display:flex;flex-direction:column;justify-content:center;padding:15px;background:#fff;border:1px solid #d0dce7}
 .flow-review h4 {font-size:15px;color:var(--accent);margin-bottom:4px}
 .flow-options>div+div {border-top:1px solid #dfe7ef;margin-top:9px;padding-top:9px}
-.flow-review::before,.flow-result::before {
-  content:"";position:absolute;inset-inline-end:100%;top:50%;height:1px;width:var(--gap);background:var(--wire)
-}
-.flow-review::after,.flow-result::after {
-  content:"";position:absolute;inset-inline-start:-6px;top:calc(50% - 3px);width:6px;height:6px;
-  border-top:1.5px solid var(--wire);border-right:1.5px solid var(--wire);transform:rotate(45deg);
-}
-[dir="rtl"] :is(.flow-review,.flow-result)::after {transform:rotate(225deg)}
-.flow-lane::after {
-  content:"";position:absolute;pointer-events:none;inset-inline-start:100%;width:calc(var(--merge) / 2);
-  height:calc(50% + var(--row-gap) / 2);border-inline-end:1.5px solid var(--wire);
-}
-#map-broker::after {top:50%;border-block-start:1.5px solid var(--wire);border-start-end-radius:7px}
-#map-portal::after {bottom:50%;border-block-end:1.5px solid var(--wire);border-end-end-radius:7px}
 .flow-result {
   align-self:center;padding:17px 15px;color:#fff;background:#173957;border:1px solid #11344e;
 }
-.flow-result::before {width:calc(var(--merge) / 2)}
 .flow-result>svg {display:block;width:26px;height:26px;color:#a7d1f7;margin-bottom:9px}
 .flow-result h3 {font-size:17px;color:white}.flow-result p {margin:7px 0 10px;color:#e1ebf7}
 .flow-result ul {list-style:none;display:grid;gap:6px;padding:10px 0 0;margin:0;border-block-start:1px solid #59788f}
 .flow-result li {color:#fff;font-size:13px;font-weight:550;line-height:1.55;display:block}
 .flow-result li::before {content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-inline-end:6px;background:#8bccf5;vertical-align:middle}
 .map-picker {display:none}
+.flow-board {position:relative}
+.flow-wires {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.flow-portal-entry {min-width:0;display:grid;grid-template-rows:1fr auto;gap:18px}
+.flow-choice {position:relative;padding:10px 13px;border:1px solid #8cafdb;border-radius:10px;background:#fff;color:#164b82}
+.flow-choice h4,.flow-retry h4 {font-size:15px;margin:0;line-height:1.45}
+.flow-retry {grid-column:1/-1;position:relative;border:1px dashed #b67454;border-radius:12px;background:#fff8f1;padding:13px 15px}
+.flow-retry h4 {color:#814521}
+.flow-retry p {margin:4px 0 0;color:#604c40;font-size:14px;line-height:1.6}
+.flow-result .flow-accepted {color:#a6e1cb;font-weight:650;margin:0 0 6px;font-size:13px}
+@media(max-width:760px) {
+  .flow-board {padding-inline:12px}
+  .flow-retry {padding:12px}
+}
 @media(max-width:760px) {
   .journey-map {--gap:16px;padding:14px}
   .flow-key {display:none}
@@ -157,9 +155,7 @@ html[lang="ar"] .hero h1 {line-height:1.45}
   .map-channel h3 {margin:0}.flow-result {padding:14px}
   .flow-result>svg {float:inline-end;margin:0 0 3px}
   .flow-result ul {display:flex;flex-wrap:wrap;gap:3px 16px}
-  .flow-lane::after {display:none}
-  .flow-review::before,.flow-result::before {inset: auto;bottom:100%;left:50%;width:1px;height:var(--gap)}
-  .journey-map :is(.flow-review,.flow-result)::after {inset:auto;top:-7px;left:calc(50% - 2.5px);transform:rotate(135deg)}
+
 }
 .head-actions .pdf-link {
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
@@ -184,14 +180,14 @@ html[lang="ar"] .hero h1 {line-height:1.45}
 .language-picker[hidden] {display:none}
 .language-picker button {padding:5px 12px;min-height:36px;color:#334f6f;font-size:13px;font-weight:550;border:1px solid transparent;border-radius:7px;background:transparent;cursor:pointer}
 .language-picker button[aria-pressed="true"] {border-color:#b9cce4;background:#fff;color:#174c91;box-shadow:0 1px 3px #1b44611a}
-:is(section[id],.wallet-step) {scroll-margin-top:82px}
+:is(section[id],.wallet-step,#map-broker,#map-portal) {scroll-margin-top:82px}
 html[dir="ltr"] .head-actions .pdf-link bdi {border-right:0;border-left:1px solid #ffffff66;padding:0 0 0 8px}
 @media(max-width:760px) {
   .top-inner {grid-template-columns:1fr auto;gap:5px 8px;padding-block:8px}
   .head-actions {grid-column:1/-1;justify-content:space-between;width:100%;flex-wrap:nowrap}
   .head-actions .text-link {min-width:0;text-align:end;line-height:1.45}
   .language-picker {justify-self:end}
-  :is(section[id],.wallet-step) {scroll-margin-top:124px}
+  :is(section[id],.wallet-step,#map-broker,#map-portal) {scroll-margin-top:124px}
 }
 @media(max-width:400px) {
   .language-picker button {padding-inline:8px}
@@ -199,7 +195,7 @@ html[dir="ltr"] .head-actions .pdf-link bdi {border-right:0;border-left:1px soli
 }
 @media(max-height:440px) {
   .top {position:static}
-  :is(section[id],.wallet-step) {scroll-margin-top:12px}
+  :is(section[id],.wallet-step,#map-broker,#map-portal) {scroll-margin-top:12px}
 }
 
 [data-route-brand="rabih"] {
@@ -314,7 +310,7 @@ html[dir="ltr"] .head-actions .pdf-link bdi {border-right:0;border-left:1px soli
   <button type="button" data-lang="ar" lang="ar" dir="rtl" aria-pressed="true">العربية</button>
   <button type="button" data-lang="en" lang="en" dir="ltr" aria-pressed="false">English</button>
 </div>
-<div class="head-actions"><a class="pdf-link" href="Investor%20Portal%20one-pager%20%28A3%20landscape%29.pdf?v=7418f8306008" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.75H6A1.75 1.75 0 0 0 4.25 4.5v15A1.75 1.75 0 0 0 6 21.25h12a1.75 1.75 0 0 0 1.75-1.75V9Z"/><path d="M13.5 3v6h6M8.5 13h7m-7 3.5h5"/></svg><span data-en="Open original">فتح المستند الأصلي</span><bdi dir="ltr">PDF</bdi></a><a class="text-link" href="./index.html" data-en="Back to prototype">العودة إلى النموذج</a></div></div></header>
+<div class="head-actions"><a class="pdf-link" href="Investor%20Portal%20one-pager%20%28A3%20landscape%29.pdf?v=6a2f7ffbe731" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.75H6A1.75 1.75 0 0 0 4.25 4.5v15A1.75 1.75 0 0 0 6 21.25h12a1.75 1.75 0 0 0 1.75-1.75V9Z"/><path d="M13.5 3v6h6M8.5 13h7m-7 3.5h5"/></svg><span data-en="Open original">فتح المستند الأصلي</span><bdi dir="ltr">PDF</bdi></a><a class="text-link" href="./index.html" data-en="Back to prototype">العودة إلى النموذج</a></div></div></header>
 <main class="shell">
 <section class="hero" id="overview" aria-labelledby="guide-title">
   <div class="hero-copy">
@@ -355,6 +351,13 @@ html[dir="ltr"] .head-actions .pdf-link bdi {border-right:0;border-left:1px soli
       <span data-en="Registration result">نتيجة التسجيل</span>
     </div>
     <div class="flow-board">
+      <svg class="flow-wires" aria-hidden="true" focusable="false">
+        <defs>
+          <marker id="flow-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1l4.5 2.5L1 6" fill="none" stroke="#67849d" stroke-width="1.4"/></marker>
+          <marker id="flow-return-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1l4.5 2.5L1 6" fill="none" stroke="#99542e" stroke-width="1.5"/></marker>
+        </defs>
+        <g class="flow-paths" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
+      </svg>
       <div class="flow-rows">
         <article class="flow-lane" id="map-broker" data-channel="broker" data-route-brand="rabih" aria-labelledby="flow-broker-title">
           <div class="map-channel">
@@ -368,21 +371,27 @@ html[dir="ltr"] .head-actions .pdf-link bdi {border-right:0;border-left:1px soli
           </div>
         </article>
         <article class="flow-lane" id="map-portal" data-channel="portal" data-route-brand="isx" aria-labelledby="flow-portal-title">
-          <div class="map-channel">
+          <div class="flow-portal-entry"><div class="map-channel">
             <img class="route-logo" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iTGF5ZXJfMiIgZGF0YS1uYW1lPSJMYXllciAyIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAuOTMgMTE5LjIyIj4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLmNscy0xIHsKICAgICAgICBmaWxsOiAjMTk1N2QxOwogICAgICB9CgogICAgICAuY2xzLTIgewogICAgICAgIGZpbGw6ICNmNDlkMTE7CiAgICAgIH0KCiAgICAgIC5jbHMtMyB7CiAgICAgICAgZmlsbDogI2ZlZmVmZTsKICAgICAgfQoKICAgICAgLmNscy00IHsKICAgICAgICBmaWxsOiAjM2M1N2E1OwogICAgICB9CiAgICA8L3N0eWxlPgogIDwvZGVmcz4KICA8ZyBpZD0iTGF5ZXJfMS0yIiBkYXRhLW5hbWU9IkxheWVyIDEiPgogICAgPGc+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTYwLjU4LDM1LjNjMS4yMy4xNi45MSwyLjEtLjA3LDIuNTlxLS4zOSwxLjUtMi43NSwwLTMuMDguNjItNS4zNSwzLjY1bC0yLjQ0LDEuMDJjLS4wOCwzLjQxLS41MSw2Ljk5LTEuMzksMTAuMjlxLTQuODIsMy4zNy0xMC4yOSw1Ljg0Yy0uMTguMTcuNDYsNC43Ny41Myw1LjA2LjAyLjA3LjkxLjgxLDEuMDUuODlxNC42NiwxLjA1LDguMzgsMy44NWMzLjE5LDEuNTEsNS42NCwzLjM5LDguMjcsNS42NC42LjUxLDQuNTMsMy45Myw0LjU5LDQuMjQuMDYuMzQuMDQuNjUtLjE2Ljk1LjQ0LDEuMDYuNzksMy43My0uNDEsNC4xOGwuMDgsMzUuNzItMjMuNTItMjMuMjRMNC4xMyw2My4zOWwtNC4xMy00LjAzLDUuMjItNS4wOCw5LjA2LTguNjYsOC4xMS03LjczLDIuMTItMi4yNEw2MC41OCwzNS4zWiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik04Ny43Miw4My4yNGMtNC42Ni4xNC05LjQ0LjE0LTE0LjEzLS4wMS0uMDgsMC0uMTctLjEzLS4yNS0uM3EtLjczLS45LjYxLTEuNzJsMi42NC00LjY1YzEuNDktLjk0LDMuMTMuMDQsNC40Ni45cTEuNzYtLjAzLjA0LTEuNjQtMi43My0xLjgzLTEuMzItMy42Mi0yLjg1LjM2LTEuMjEtNC4zOGMtLjYyLTIuMjQtMS45NS0zLjc2LTQuMjItNC4zNHEtMS40MS0xLjQ5LTMuMzYtMi4yNmwtLjc1LTIuNGMtMy44NS0yLjUxLTIuNzktNy4xLjMxLTkuODFxLTEuMzctMi0uMTItMy4xLTEuNzYuMDItMy4wNS0uOTdsLTMuMjUtNi4yN2MtMS4xLjc4LTEuNzUuNzEtMi4zMS0uNTMtLjUxLjI3LS44Ny4yNi0xLjMtLjI1bC4wNy0yLjU5LS4wNS0zNS4zLDkuNDMsOS4yMiwyOS4wMywyOC42NiwyMS45NCwyMS43LTYuODQsNi42MS05LjgsOS40Mi03Ljk0LDcuNjVoLTguNjNaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTczLjM0LDgyLjkzbDE0LjM4LjMxYy0uMTYuMTUtLjQuMjktLjguMjlsLTI2LjM4LS4wM2MwLTEuMzctLjIyLTIuODMuNDEtNC4xOHExLjI4LS4wOCwyLjUsMS4zM2wxLjYyLjgsNy42Ni43MUw3My4zNCw4Mi45M1oiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0zIiBkPSJNNjAuNTEsMzcuODljLjM4LS4yMS45Mi0uNDgsMS4zNS0uNDguNDcuMDEuNzUuNTcsMS4wOCwxLjMuMTctLjM5LDEuMzgtMS4zNSwxLjYzLS44M2wxLjk5LDQuMDdjLjQuODMuNzUsMS4xNSwxLjEsMi4wOC41NywxLjUzLDQuMDUuODEsNC4yNiwxLjU5LjE3LjYyLTEuMDcuODMtMS40MywxLjI5cy44NywxLjIzLjgzLDIuMDRjLS4wMy40MS0uMzkuOTgtLjc5LDEuMTYtMS43NS43NS0yLjcxLDYuMTQtMS40Myw2Ljc1LDEuNS43MSwyLjQyLDIuMTQsMi40LDMuOTYsMS4yLjMxLDIuMTUuNzcsMi44OCwxLjcuOTIsMS4xNywyLjc4LS4xMyw0Ljc3LDQuNi41NiwxLjMxLS41LDMuMDEtLjYyLDQuMjguMzguMjUsMS4wOC4wNywxLjM5LDAsLjM5LS4xMS43My40My41OC45Ni0uMDguMy0uMjEuNzEtLjgyLDEuMjEsMS41MiwxLjE3LDIuODIsMi4zNSwzLjUsNC4xOGwtMi4zNS41M2MtLjgyLS43LTIuNzMtMS43OC0zLjc0LTEuMmwtMi40MSw0LjRjLS4zMy41OC0xLjA2LjgxLTEuMzQsMS40NS0xLjQ4LS4wMy0yLjg5LS4wOC00LjYxLS40NHMtNC4yNy45OS03Ljc4LTMuMTdjLTEuMzgtMS42NC04LTcuNDQtOS40OS04LjItMi4zMi0xLjE4LTQuMjctMi4yNC02LjM0LTMuOTVsLTUuNjItMS44OC0xLjY2LTEuMzdjLjc0LTEuNzItLjU3LTMuNTItLjM4LTUuNjZsOC43NC00LjVjMS4yMi0uNjIsMi4zNy0xLjQ5LDIuMjQtMy4wNS0uMTUtMS43LjMyLTIuOS43My00LjYzLjI1LTEuMDQtLjY3LTMuMi4zOC00LjEyLDEuMDYtLjU1LDIuNTUtLjY4LDMuMzQtMS45MS42My0uOTgsMS42OS0xLjU5LDIuNjEtMi4yNkM1OC4xNywzNS44Niw1OS4yNCwzOC42MSw2MC41MSwzNy44OVoiLz4KICAgIDwvZz4KICA8L2c+Cjwvc3ZnPg==" width="44" height="44" alt="سوق العراق للأوراق المالية" data-en-alt="Iraq Stock Exchange">
             <h3 id="flow-portal-title" data-en="Investor Portal">بوابة المستثمر</h3>
-            <p data-en="Complete identity verification, then choose a broker.">يُكمل المستثمر التحقّق من هويته، ثم يختار شركة الوساطة.</p>
+            <p data-en="Complete identity verification and sign the application.">يُكمل المستثمر التحقّق من هويته ويوقّع الطلب.</p>
           </div>
+          <div class="flow-choice"><h4 data-en="Choose a broker and confirm">اختيار شركة الوساطة وتأكيد الإرسال</h4></div></div>
           <div class="flow-review flow-options">
             <div><h4 data-en="Broker in SuperQi">وسيط داخل سوبر كي</h4>
             <p data-en="Rabih and other brokerage apps integrated the same way accept the application automatically.">يُقبل الطلب تلقائياً في رابح وفي تطبيقات الوساطة المربوطة بالطريقة نفسها.</p></div>
             <div><h4 data-en="Broker outside SuperQi">وسيط خارج سوبر كي</h4>
-            <p data-en="The broker reviews the application in its own system or in the Broker Gateway dashboard. If approved, it goes to the depository.">يراجع الوسيط الطلب في نظامه أو في لوحة Broker Gateway قبل إرسال الطلب المقبول إلى مركز الإيداع.</p></div>
+            <p data-en="The broker reviews the application in its own system or in Broker Gateway and sends its decision to the portal.">يراجع الوسيط الطلب في نظامه أو في لوحة Broker Gateway ويرسل قراره إلى البوابة.</p></div>
+          </div>
+          <div class="flow-retry">
+            <h4 data-en="Declined by the broker">إذا رفضت شركة الوساطة الطلب</h4>
+            <p data-en="In My Account, the investor sees the reason, chooses another broker and confirms. The new broker receives the application under the same application number. No new registration or signature is needed.">يرى المستثمر سبب الرفض في «حسابي»، ثم يختار شركة أخرى ويؤكّد الإرسال. يصل الطلب إلى الوسيط الجديد بنفس رقم الطلب، دون إعادة التسجيل أو التوقيع.</p>
           </div>
         </article>
       </div>
       <div class="flow-result">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9 12 3l9 6M3 9h18M5 19h14M3 21h18M6 10v6m6-6v6m6-6v6"/></svg>
+        <p class="flow-accepted" data-en="After broker acceptance">بعد موافقة الوسيط</p>
         <h3 data-en="Iraqi Central Securities Depository">مركز الإيداع العراقي</h3>
         <p data-en="Issues both investor numbers">يُصدر رقمَي المستثمر</p>
         <ul><li><span data-en="Registration number">رقم التسجيل</span> <bdi dir="ltr">(REG)</bdi></li><li data-en="Trading number">رقم التداول</li></ul>
@@ -422,8 +431,8 @@ html[dir="ltr"] .head-actions .pdf-link bdi {border-right:0;border-left:1px soli
   </div>
   <div class="route-panel" role="tabpanel" id="panel-portal" data-route-brand="isx" aria-labelledby="tab-portal" tabindex="0" hidden>
     <ol class="steps">
-      <li><h3 data-en="Open the portal from SuperQi">يفتح المستثمر البوابة من سوبر كي</h3><p data-en="The investor opens the Investor Portal within SuperQi and completes the identity checks (KYC).">يدخل إلى بوابة المستثمر داخل سوبر كي ويُكمل إجراءات التحقق من الهوية (KYC).</p></li>
-      <li><h3 data-en="Choose a broker before submitting">يختار شركة الوساطة قبل إرسال الطلب</h3><p data-en="Brokers with an app in SuperQi appear first, with an option such as “Trade with Rabih in SuperQi.” The investor can also choose a broker outside SuperQi.">تظهر شركات الوساطة المتاحة داخل سوبر كي أولاً، مع خيار مثل «تداول عبر رابح داخل سوبر كي». ويستطيع المستثمر أيضاً اختيار وسيط من خارج سوبر كي.</p></li>
+      <li><h3 data-en="Open the portal from SuperQi">يفتح المستثمر البوابة من سوبر كي</h3><p data-en="The investor opens the Investor Portal in SuperQi, completes identity verification (KYC) and signs the application.">يفتح المستثمر البوابة داخل سوبر كي، ويُكمل التحقق من الهوية (KYC) ويوقّع الطلب.</p></li>
+      <li><h3 data-en="Choose a broker before submitting">يختار شركة الوساطة قبل إرسال الطلب</h3><p data-en="From the portal home, the investor chooses a broker in SuperQi, such as Rabih, or a broker outside SuperQi. Confirming the choice sends the signed application to that broker.">من رئيسية البوابة يختار المستثمر وسيطاً داخل سوبر كي، مثل رابح، أو وسيطاً خارج سوبر كي. عند تأكيد الاختيار، تُرسل البوابة الطلب الموقّع إلى الشركة التي اختارها.</p></li>
     </ol>
     <p class="terms-note"><strong data-en="Before choosing a broker,">قبل تأكيد الاختيار</strong> <span data-en="investors can compare each firm’s commission and minimum investment.">تظهر عمولة كل شركة والحد الأدنى للاستثمار لديها.</span></p>
     <div class="branches">
@@ -437,8 +446,9 @@ html[dir="ltr"] .head-actions .pdf-link bdi {border-right:0;border-left:1px soli
       <article>
         <h3 data-en="If the investor chooses a broker outside SuperQi">إذا اختار وسيطاً خارج سوبر كي</h3>
         <ul class="branch-steps">
-          <li data-en="The broker reviews the investor’s KYC details and records its decision in its own connected system or in the Broker Gateway dashboard. Approved applications go to the depository.">يراجع الوسيط بيانات التحقق من الهوية ويسجّل قراره في نظامه المرتبط أو في لوحة Broker Gateway. وتُرسل الطلبات المقبولة إلى مركز الإيداع.</li>
-          <li data-en="The depository issues the registration number (REG) and the trading number. The investor can then use the broker’s app, if available.">يصدر مركز الإيداع رقم التسجيل (REG) ورقم التداول. ويستطيع المستثمر بعدها استخدام تطبيق شركة الوساطة إذا كان متاحاً.</li>
+          <li data-en="The broker reviews the application in its own system or in the Broker Gateway dashboard.">تراجع شركة الوساطة الطلب في نظامها أو في لوحة Broker Gateway.</li>
+          <li><strong data-en="If the broker approves">عند الموافقة</strong><p data-en="The broker forwards the application to the depository, which issues the registration number (REG) and the trading number.">ترسل الشركة الطلب إلى مركز الإيداع العراقي ليُصدر رقم التسجيل (REG) ورقم التداول.</p></li>
+          <li><strong data-en="If the broker declines">عند الرفض</strong><p data-en="In My Account, the investor can read the reason and select “Choose another broker.” Confirming the choice sends the signed application to the new broker under the same application number. The investor does not need to register or sign again.">يظهر سبب الرفض في «حسابي». يضغط المستثمر على «اختيار شركة وساطة أخرى» ويؤكّد اختياره. عندها تستلم الشركة الجديدة الطلب الموقّع بنفس رقم الطلب، من دون إعادة التسجيل أو التوقيع.</p></li>
         </ul>
       </article>
     </div>
@@ -484,7 +494,7 @@ html[dir="ltr"] .head-actions .pdf-link bdi {border-right:0;border-left:1px soli
     <header class="svc-phase-head"><h3 id="broker-dashboard-title" data-en="Broker Gateway dashboard">لوحة Broker Gateway</h3></header>
     <ul class="svc-list">
       <li><strong data-en="View new applications">استلام الطلبات الجديدة</strong><span data-en="See which investors chose the firm and the identity verification (KYC) details shared by SuperQi.">يعرض المستثمرين الذين اختاروا الشركة وبيانات التحقق من الهوية (KYC) الواردة من سوبر كي.</span></li>
-      <li><strong data-en="Review an application">مراجعة الطلب</strong><span data-en="Approve it, decline it with a reason, or ask the investor for more information.">يوافق على الطلب، أو يرفضه مع ذكر السبب، أو يطلب معلومات إضافية من المستثمر.</span></li>
+      <li><strong data-en="Review an application">مراجعة الطلب</strong><span data-en="Staff can approve the application, request more information or decline it. If they decline, the investor sees the reason in My Account and can choose another broker.">يستطيع فريق الوساطة الموافقة على الطلب أو طلب معلومات إضافية أو رفضه مع ذكر السبب. عند الرفض يظهر السبب للمستثمر في «حسابي»، ويمكنه اختيار شركة أخرى.</span></li>
       <li><strong data-en="Set brokerage terms">تحديد شروط الشركة</strong><span data-en="Set the commission and minimum investment that investors see when choosing a broker.">يحدّد العمولة والحد الأدنى للاستثمار اللذين يراهما المستثمر عند اختيار الوسيط.</span></li>
       <li><strong data-en="Track applications with the depository">متابعة الطلبات لدى مركز الإيداع</strong><span data-en="Track applications sent to the Iraqi Central Securities Depository (ICSD), including those returned or completed.">يتابع الطلبات المرسلة إلى مركز الإيداع العراقي (ICSD)، والتي أعادها المركز، والتي اكتملت.</span></li>
       <li><strong data-en="View investor numbers">الاطّلاع على نتائج التسجيل</strong><span data-en="Find each investor’s registration number (REG) and trading number after the depository issues them.">يجد رقم التسجيل (REG) ورقم التداول لكل مستثمر بعد إصدارهما من مركز الإيداع.</span></li>
@@ -514,7 +524,7 @@ html[dir="ltr"] .head-actions .pdf-link bdi {border-right:0;border-left:1px soli
       <ul class="svc-list">
         <li><strong data-en="Linking multiple brokers">الارتباط بأكثر من وسيط</strong><span data-en="Investors can open accounts with several brokers and link an additional broker to their Investor Account in the portal.">يستطيع المستثمر فتح حسابات لدى عدة شركات وساطة وربط وسيط إضافي بحساب المستثمر في البوابة.</span></li>
         <li><strong data-en="KYC renewal">تجديد بيانات التحقق (KYC)</strong><span data-en="Investors must renew their KYC information when their trading exceeds the limits recorded in their original KYC assessment.">يُطلب التجديد عندما يتجاوز تداول المستثمر الحدود المحدّدة في بيانات التحقق الأصلية.</span></li>
-        <li><strong data-en="Transferring to another broker">نقل الحساب إلى وسيط آخر</strong><span data-en="A new account number is issued when an account is transferred to another brokerage.">عند نقل الحساب إلى شركة وساطة أخرى، يصدر رقم حساب جديد.</span></li>
+        <li><strong data-en="Transferring an active account">نقل حساب مفعّل إلى وسيط آخر</strong><span data-en="Transferring an active account to another broker results in a new account number.">عند نقل حساب مفعّل إلى شركة وساطة أخرى، يصدر رقم حساب جديد.</span></li>
       </ul>
     </article>
     <article class="svc-phase svc-phase-proposed" aria-labelledby="svc-proposed-heading">
@@ -584,6 +594,73 @@ for (const button of languageButtons) {
 const tabs = Array.from(document.querySelectorAll('[data-route]'));
 const map = document.querySelector('.journey-map');
 const mapChoices = Array.from(map.querySelectorAll('[data-map-choice]'));
+const flowBoard = map.querySelector('.flow-board');
+const flowPaths = flowBoard.querySelector('.flow-paths');
+
+function drawFlowArrows() {
+  const board = flowBoard.getBoundingClientRect();
+  if (!board.width || !board.height) return;
+  const rtl = document.documentElement.dir === 'rtl';
+  const mobile = window.matchMedia('(max-width:760px)').matches;
+  const node = selector => {
+    const r = flowBoard.querySelector(selector).getBoundingClientRect();
+    const x = rtl ? board.right - r.right : r.left - board.left;
+    const y = r.top - board.top;
+    return {x, y, end:x+r.width, bottom:y+r.height, cx:x+r.width/2, cy:y+r.height/2, visible:r.width>0};
+  };
+  const lines = document.createDocumentFragment();
+  const draw = (points, retry = false, arrow = true) => {
+    const path = document.createElementNS('http://www.w3.org/2000/svg','polyline');
+    path.setAttribute('points',points.map(pair => pair.join(',')).join(' '));
+    path.setAttribute('stroke',retry ? '#99542e' : '#67849d');
+    path.setAttribute('stroke-width','1.4');
+    if (retry) path.setAttribute('stroke-dasharray','4 3');
+    if (arrow) path.setAttribute('marker-end',retry ? 'url(#flow-return-arrow)' : 'url(#flow-arrow)');
+    lines.append(path);
+  };
+  const onward = (from, to) => {
+    if (mobile) { draw([[from.cx,from.bottom],[to.cx,to.y-1]]); return; }
+    const x = (from.end+to.x)/2;
+    draw([[from.end,from.cy],[x,from.cy],[x,to.cy],[to.x-1,to.cy]]);
+  };
+  const broker = node('#map-broker .map-channel');
+  const known = node('#map-broker .flow-review');
+  const portal = node('#map-portal .map-channel');
+  const choice = node('.flow-choice');
+  const review = node('.flow-options');
+  const retry = node('.flow-retry');
+  const result = node('.flow-result');
+  if (broker.visible) onward(broker,known);
+  if (portal.visible) {
+    draw([[portal.cx,portal.bottom],[choice.cx,choice.y-1]]);
+    onward(choice,review);
+    draw([[review.cx,review.bottom],[review.cx,retry.y-1]],true);
+    if (mobile) {
+      const startRail = Math.min(choice.x,retry.x)-10;
+      draw([[retry.x,retry.cy],[startRail,retry.cy],[startRail,choice.cy],[choice.x-1,choice.cy]],true);
+    } else {
+      draw([[choice.cx,retry.y],[choice.cx,choice.bottom+1]],true);
+    }
+  }
+  if (mobile && portal.visible) {
+    const endRail = Math.max(review.end,result.end)+10;
+    draw([[review.end,review.cy],[endRail,review.cy],[endRail,result.cy],[result.end+1,result.cy]]);
+  } else if (mobile) {
+    onward(known,result);
+  } else {
+    const join = (review.end+result.x)/2;
+    draw([[known.end,known.cy],[join,known.cy],[join,review.cy],[review.end,review.cy]],false,false);
+    draw([[join,result.cy],[result.x-1,result.cy]]);
+  }
+  flowPaths.setAttribute('transform',rtl ? 'translate('+board.width+' 0) scale(-1 1)' : '');
+  flowPaths.replaceChildren(lines);
+}
+const flowResize = new ResizeObserver(drawFlowArrows);
+for (const el of flowBoard.querySelectorAll('.map-channel,.flow-choice,.flow-review,.flow-retry,.flow-result')) flowResize.observe(el);
+flowResize.observe(flowBoard);
+const flowDirection = new MutationObserver(drawFlowArrows);
+flowDirection.observe(document.documentElement,{attributes:true,attributeFilter:['dir']});
+flowDirection.observe(map,{attributes:true,attributeFilter:['data-selected']});
 function showRoute(active, focus) {
   map.dataset.selected = active.dataset.route;
   for (const choice of mapChoices) {
@@ -613,7 +690,10 @@ for (const tab of tabs) {
     showRoute(tabs[next], true);
   });
 }
-showRoute(tabs.find(tab => tab.getAttribute('aria-selected') === 'true'), false);
+function linkedMapTab() {
+  return tabs.find(tab => location.hash === '#map-' + tab.dataset.route);
+}
+showRoute(linkedMapTab() || tabs.find(tab => tab.getAttribute('aria-selected') === 'true'), false);
 for (const choice of mapChoices) {
   choice.addEventListener('click', () => showRoute(tabs.find(tab => tab.dataset.route === choice.dataset.mapChoice), false));
 }
@@ -625,6 +705,11 @@ document.querySelector('.wallet-link').addEventListener('click', event => {
   }
 });
 window.addEventListener('hashchange', () => {
+  const mapTab = linkedMapTab();
+  if (mapTab && mapTab.getAttribute('aria-selected') !== 'true') {
+    showRoute(mapTab, false);
+    document.getElementById('map-' + mapTab.dataset.route).scrollIntoView({block:'start'});
+  }
   if (location.hash === '#rabih-wallet' && brokerTab.getAttribute('aria-selected') !== 'true') {
     showRoute(brokerTab, false);
     walletStep.focus({preventScroll:true});
