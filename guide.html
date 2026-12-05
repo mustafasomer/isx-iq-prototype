@@ -33,7 +33,7 @@ main{padding-block:26px 56px}.hero{display:grid;grid-template-columns:minmax(0,1
 .route-panel{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}.route-panel[hidden]{display:none}
 .route-panel>h3,.route-panel>h4{font-size:17px;margin:0 0 12px}.route-panel>p{margin-bottom:12px;color:var(--sub);font-size:15px;line-height:1.85}
 .steps{padding:0;list-style:none;counter-reset:journey;max-width:84ch}.steps>li{position:relative;counter-increment:journey;min-height:52px;padding:0 0 16px;padding-inline-start:42px}.steps>li:last-child{padding-bottom:0}
-.steps>li::before{content:counter(journey,arabic-indic);position:absolute;inset-inline-start:0;inset-block-start:1px;width:29px;height:29px;display:grid;place-items:center;background:#eef4fc;border:1px solid #d3e2f4;color:#24578d;border-radius:50%;font-size:14px;font-weight:600}
+.steps>li::before{content:counter(journey,decimal);position:absolute;inset-inline-start:0;inset-block-start:1px;width:29px;height:29px;display:grid;place-items:center;background:#eef4fc;border:1px solid #d3e2f4;color:#24578d;border-radius:50%;font-size:14px;font-weight:600}
 .steps>li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:14px;top:32px;bottom:2px;border-inline-start:1px solid #dce6f2}
 .steps h3,.steps h4,.branches h3,.branches h4{font-size:16px;line-height:1.75;color:#153756;margin:0}.steps p,.branches p,.branch-steps li{font-size:15px;line-height:1.85;color:var(--sub)}
 .branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 0}.branches article{padding:15px 17px;background:#f4f7fc;border:1px solid #d9e4f1;border-radius:12px}.branches article h3,.branches article h4{margin:0 0 8px}.branch-steps{padding-inline-start:19px}
@@ -138,7 +138,6 @@ main{padding-block:26px 56px}.hero{display:grid;grid-template-columns:minmax(0,1
 .language-picker button {padding:5px 12px;min-height:36px;color:#334f6f;font-size:13px;font-weight:550;border:1px solid transparent;border-radius:7px;background:transparent;cursor:pointer}
 .language-picker button[aria-pressed="true"] {border-color:#b9cce4;background:#fff;color:#174c91;box-shadow:0 1px 3px #1b44611a}
 :is(section[id],.wallet-step) {scroll-margin-top:82px}
-html[dir="ltr"] .steps>li::before {content:counter(journey,decimal)}
 html[dir="ltr"] .head-actions .pdf-link bdi {border-right:0;border-left:1px solid #ffffff66;padding:0 0 0 8px}
 html[dir="ltr"] .hero::before {left:auto;right:-130px}
 @media(max-width:760px) {
