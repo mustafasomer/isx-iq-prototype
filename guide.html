@@ -21,12 +21,12 @@
 :root{color-scheme:light;--text:#152e4d;--sub:#425b75;--blue:#1957bc;--line:#d9e4f0;--radius:18px;font-family:'Readex Pro',system-ui,sans-serif;color:var(--text);background:#f7f9fc}
 *{box-sizing:border-box}body{margin:0}h1,h2,h3,p,ol,ul,dl,dd{margin:0}a{color:inherit}a,button,summary{touch-action:manipulation}button{font:inherit}a:focus-visible,button:focus-visible,summary:focus-visible,[role=tabpanel]:focus-visible{outline:3px solid #518bdf;outline-offset:3px}
 .shell{max-width:1052px;padding-inline:28px;margin-inline:auto}
-.top{background:white;border-bottom:1px solid var(--line)}.top-inner,.site-id,.head-actions,.text-link,.pdf-link,.menu{display:flex;align-items:center}.top-inner{justify-content:space-between;gap:16px;min-height:70px}.site-id{gap:10px;font-weight:650;font-size:18px}.site-id img{display:block;width:32px;height:32px;object-fit:contain}.head-actions{gap:14px;flex-wrap:wrap}.text-link,.pdf-link{gap:7px;min-height:42px;text-decoration:none;font-size:14px}.text-link{color:var(--blue);font-weight:550}.pdf-link{color:#3c536d}.head-actions a:hover,.menu a:hover{text-decoration:underline}.head-actions svg{width:17px;height:17px}
+.top{background:white;border-bottom:1px solid var(--line)}.top-inner,.site-id,.head-actions,.text-link,.pdf-link{display:flex;align-items:center}.top-inner{justify-content:space-between;gap:16px;min-height:70px}.site-id{gap:10px;font-weight:650;font-size:18px}.site-id img{display:block;width:32px;height:32px;object-fit:contain}.head-actions{gap:14px;flex-wrap:wrap}.text-link,.pdf-link{gap:7px;min-height:42px;text-decoration:none;font-size:14px}.text-link{color:var(--blue);font-weight:550}.pdf-link{color:#3c536d}.head-actions a:hover{text-decoration:underline}.head-actions svg{width:17px;height:17px}
 main{padding-block:26px 56px}.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.85fr);align-items:center;gap:30px;padding:36px;border-radius:22px;isolation:isolate;position:relative;overflow:hidden;background:linear-gradient(112deg,#1c497b 0%,#12385f 37%,#112f51 74%);color:white}
 .hero::before{content:"";pointer-events:none;position:absolute;z-index:-1;left:-130px;top:-125px;width:420px;height:420px;border:1px solid #c4def624;transform:rotate(43deg);box-shadow:0 0 0 27px #b3d7ff09,0 0 0 57px #b3d7ff08}
 .hero-kicker{font-size:13px;font-weight:530;color:#bad7fc}.hero h1{font-size:clamp(29px,3.4vw,43px);font-weight:660;line-height:1.5;letter-spacing:-.035em;margin:5px 0 8px}.hero-copy p{max-width:54ch;font-size:16px;line-height:1.9;color:#e6effa}.account-sample{padding:19px 20px;background:#fff;color:var(--text);border-radius:14px;box-shadow:0 8px 23px #08224126}
 .account-title{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:620}.account-title svg{color:#215db8;width:21px;height:21px}.outcomes{display:flex;flex-wrap:wrap;gap:5px 16px;margin:12px 0 0;padding:12px 0 0;border-top:1px solid #e2eaf3;list-style:none}.outcomes li{font-size:13px;line-height:1.8;color:var(--sub)}.outcomes bdi{font-weight:600;color:#263f60}
-.menu{gap:24px;border-bottom:1px solid var(--line);padding-inline:3px}.menu a{display:inline-flex;align-items:center;min-height:52px;text-decoration:none;font-size:14px;color:var(--blue);font-weight:550}
+
 section[id]{scroll-margin-top:16px}.section-title{margin:0 0 17px}.section-title h2{font-size:clamp(24px,3vw,30px);letter-spacing:-.025em;line-height:1.55}.section-title p{color:var(--sub);font-size:15px;line-height:1.85;margin-top:4px}
 #routes,#services{padding-top:30px}.route-tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}.route-tabs button{cursor:pointer;color:var(--text);border:1px solid #d3dfed;border-radius:12px;background:#fff;padding:12px 16px;text-align:start;display:grid;gap:2px}
 .route-tabs button strong{font-size:16px;line-height:1.6;font-weight:650}.route-tabs button small{font-size:13px;line-height:1.7;color:var(--sub)}.route-tabs button[aria-selected=true]{border-color:#477bc5;background:#ecf3ff;box-shadow:inset 0 0 0 1px #477bc5}.route-tabs button[aria-selected=true] strong{color:#174982}
@@ -38,10 +38,10 @@ section[id]{scroll-margin-top:16px}.section-title{margin:0 0 17px}.section-title
 .steps h3,.steps h4,.branches h3,.branches h4{font-size:16px;line-height:1.75;color:#153756;margin:0}.steps p,.branches p,.branch-steps li{font-size:15px;line-height:1.85;color:var(--sub)}
 .branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 0}.branches article{padding:15px 17px;background:#f4f7fc;border:1px solid #d9e4f1;border-radius:12px}.branches article h3,.branches article h4{margin:0 0 8px}.branch-steps{padding-inline-start:19px}
 @media(max-width:740px){.shell{padding-inline:18px}.hero{padding:23px;gap:18px;grid-template-columns:minmax(0,1.25fr) minmax(195px,.8fr)}.hero-copy p{font-size:15px}}
-@media(max-width:580px){.shell{padding-inline:14px}.top-inner{flex-wrap:wrap;min-height:58px;gap:2px 10px;padding-block:6px}.site-id{font-size:16px;gap:6px}.site-id img{width:25px;height:25px}.head-actions{gap:9px}.head-actions a{font-size:12px}.head-actions svg{width:15px;height:15px}main{padding-block:15px 32px}.hero{grid-template-columns:1fr;gap:17px;padding:20px;border-radius:16px}.hero h1{font-size:28px}.account-sample{padding:12px 14px}.outcomes{margin-top:8px;padding-top:8px;gap:3px 12px}.menu{gap:15px}.menu a{font-size:13px;min-height:46px}.section-title{margin-bottom:12px}.route-tabs{gap:6px}.route-tabs button{padding:9px 10px}.route-tabs button strong{font-size:14px}.route-tabs button small{font-size:12px}.route-panel{padding:16px 13px}.steps>li{padding-inline-start:36px}.branches,.service-list{grid-template-columns:1fr}.service-group summary{padding-inline:13px}.service-list{padding-inline:13px}}
-@media(max-width:365px){.head-actions{gap:7px}.head-actions a{font-size:11px}.head-actions svg{display:none}.hero{padding:16px}.menu{gap:11px}}
-.route-panel .terms-note{margin:15px 0 0;padding:10px 14px;border-inline-start:3px solid #99b8de;background:#f1f6fe;border-radius:7px;color:#395674;font-size:14px;line-height:1.85}.menu {flex-wrap:wrap;row-gap:0}
-.menu a[aria-current="location"] {box-shadow:inset 0 -2px currentColor}
+@media(max-width:580px){.shell{padding-inline:14px}.top-inner{flex-wrap:wrap;min-height:58px;gap:2px 10px;padding-block:6px}.site-id{font-size:16px;gap:6px}.site-id img{width:25px;height:25px}.head-actions{gap:9px}.head-actions a{font-size:12px}.head-actions svg{width:15px;height:15px}main{padding-block:15px 32px}.hero{grid-template-columns:1fr;gap:17px;padding:20px;border-radius:16px}.hero h1{font-size:28px}.account-sample{padding:12px 14px}.outcomes{margin-top:8px;padding-top:8px;gap:3px 12px}.section-title{margin-bottom:12px}.route-tabs{gap:6px}.route-tabs button{padding:9px 10px}.route-tabs button strong{font-size:14px}.route-tabs button small{font-size:12px}.route-panel{padding:16px 13px}.steps>li{padding-inline-start:36px}.branches,.service-list{grid-template-columns:1fr}.service-group summary{padding-inline:13px}.service-list{padding-inline:13px}}
+@media(max-width:365px){.head-actions{gap:7px}.head-actions a{font-size:11px}.head-actions svg{display:none}.hero{padding:16px}}
+.route-panel .terms-note{margin:15px 0 0;padding:10px 14px;border-inline-start:3px solid #99b8de;background:#f1f6fe;border-radius:7px;color:#395674;font-size:14px;line-height:1.85}
+
 #diagram {padding-top:30px}
 .journey-map {
   --lane-columns:minmax(0, .9fr) minmax(0, 1.14fr);
@@ -114,7 +114,6 @@ section[id]{scroll-margin-top:16px}.section-title{margin:0 0 17px}.section-title
   .flow-review::before,.flow-result::before {inset: auto;bottom:100%;left:50%;width:1px;height:var(--gap)}
   .journey-map :is(.flow-review,.flow-result)::after {inset:auto;top:-7px;left:calc(50% - 2.5px);transform:rotate(135deg)}
 }
-@media(max-width:365px){.menu{column-gap:10px}.menu a{font-size:12px}}
 .head-actions .pdf-link {
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   min-height:44px;padding:7px 13px;border:1px solid #174fae;border-radius:10px;
@@ -256,7 +255,6 @@ html[dir="ltr"] .hero::before {left:auto;right:-130px}
 <p data-en="The proposal brings the exchange’s services together in the Investor Portal, which would replace the ISX app. SuperQi handles identity and compliance checks. Investors can start in the portal or in any brokerage app within SuperQi, such as Rabih.">يقترح المستند أن تحلّ بوابة المستثمر محل تطبيق السوق وتجمع خدماته. يتمّ التحقق من هوية المستثمر والامتثال داخل سوبر كي. يبدأ المستثمر إمّا من بوابة المستثمر أو من أي تطبيق وساطة داخل سوبر كي، مثل رابح.</p>
 <a class="svc-overview-link" href="#services"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.6"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.6"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.6"/><rect x="14" y="14" width="6.5" height="6.5" rx="1.6"/></svg><span data-en="Explore portal services">استكشف خدمات البوابة</span></a></div>
 <aside class="account-sample" aria-label="بيانات حساب المستثمر بعد التسجيل" data-en-label="Investor account details after registration"><div class="account-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="4" width="19" height="16" rx="3"/><circle cx="8" cy="10" r="2"/><path d="M4.5 16c.8-3.7 6.2-3.7 7 0M14 9h4m-4 4h4"/></svg><span data-en="The investor account after registration">حساب المستثمر بعد التسجيل</span></div><ul class="outcomes"><li><span data-en="Registration number">رقم التسجيل</span> <bdi dir="ltr">(REG)</bdi></li><li data-en="Trading number">رقم التداول</li><li data-en="Linked brokerage">شركة الوساطة المرتبطة</li></ul></aside></section>
-<nav class="menu" aria-label="أقسام الدليل" data-en-label="Guide sections"><a href="#overview" data-en="Overview">نظرة عامة</a><a href="#diagram" data-en="Flow diagram">الرسم التوضيحي</a><a href="#routes" data-en="Registration routes">مسارا التسجيل</a><a href="#services" data-en="Portal services">خدمات البوابة</a></nav>
 <section id="diagram" aria-labelledby="diagram-title">
   <header class="section-title">
     <h2 id="diagram-title" data-en="Registration flow">مسار طلب التسجيل</h2>
@@ -485,14 +483,4 @@ showRoute(tabs.find(tab => tab.getAttribute('aria-selected') === 'true'), false)
 for (const choice of mapChoices) {
   choice.addEventListener('click', () => showRoute(tabs.find(tab => tab.dataset.route === choice.dataset.mapChoice), false));
 }
-function markSection() {
-  const target = document.getElementById(location.hash.slice(1) || 'overview');
-  const section = target?.closest('main > section');
-  for (const link of document.querySelectorAll('.menu a')) {
-    if (section && link.hash === '#' + section.id) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  }
-}
-markSection();
-window.addEventListener('hashchange', markSection);
 </script></body></html>
